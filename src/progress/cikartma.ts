@@ -83,14 +83,23 @@ export function cikartmaKazan(
   };
 }
 
+/** Toplam çıkartma sayısından koleksiyon durumu türetir (sahne indeksi modüler hesaplanır). */
+export function koleksiyonToplamdan(toplam: number): CikartmaKoleksiyonu {
+  const guvenli = Math.max(0, Math.floor(toplam));
+  return {
+    toplam: guvenli,
+    sahneIndeksi: Math.floor(guvenli / YENI_SAHNE_ESIGI) % SAHNE_SAYISI,
+    sonKazancMs: null,
+  };
+}
+
 /**
  * Mevcut sahneye kalan çıkartma sayısı.
  * 30'a ulaşınca yeni sahne açılır.
  */
 export function kalanCikartma(koleksiyon: CikartmaKoleksiyonu): number {
-  const simdikiSahneBaslangic = koleksiyon.sahneIndeksi * YENI_SAHNE_ESIGI;
-  const kalan = YENI_SAHNE_ESIGI - (koleksiyon.toplam - simdikiSahneBaslangic);
-  return Math.max(0, kalan);
+  const buSahnedeki = Math.max(0, Math.floor(koleksiyon.toplam)) % YENI_SAHNE_ESIGI;
+  return YENI_SAHNE_ESIGI - buSahnedeki;
 }
 
 /**

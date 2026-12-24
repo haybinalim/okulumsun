@@ -12,7 +12,8 @@ manifesti. `public/` altında değildir; yalnız `VITE_DERS_TUR=1` derlemesinde 
   kopyalanmadı. Kullanıcı kararıyla (31 Ekim 2026) teyit gelmeden depoya girdi ve her glif `teyit: bekliyor` taşır;
   `npm run validate -- --yayin` teyitsiz glifi hata sayar (yayın kapısı).
 - `gorseller/` (Adım 68): resimli sözcüklerin statik SVG görselleri (`<id>.svg`, 100×100, ≤ 6 KB) ve harf grubu başına
-  dizin (`grup-<n>.json`: sözcük, taslak no, açıklama, tanınırlık riski, bayt, `teyit`). Kodla çizilmiş özgün SVG
+  dizin (`grup-<n>.json`: sözcük, taslak no, açıklama, tanınırlık riski, bayt, `teyit`). 1.–5. grupların tamamı vardır:
+  **152 görsel** (grup 1: 15, grup 2: 47, grup 3: 30, grup 4: 30, grup 5: 30; ≈ 309 KB). Kodla çizilmiş özgün SVG
   (KG-104; maske, metin, dış kaynak yok; palet matematik nesneleriyle aynı). **Elle düzenlenmez:** `npm run tur:gorsel`
   (`scripts/tur/gorsel-uret.tsx`) üretir ve `manifest.json` → `gruplar` listesini günceller (grup açılınca önbelleğe
   alınacak dosyalar). Sözcük listesi iki öğretmen teyidini beklediği için her görsel `teyit: bekliyor`; yalnız sözcük

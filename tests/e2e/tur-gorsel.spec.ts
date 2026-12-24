@@ -25,7 +25,13 @@ test('görseller kataloğu: 1. grup tam ve yüklü, siyah-beyaz, grup geçişi; 
   const ag = agKaydet(page);
   await sesKilidiniAc(page, `/?ders=tur${tahta ? '&device=board' : ''}`);
   await expect(page.getByRole('main', { name: 'Okuma Yazma' })).toBeVisible();
-  const klipler = () => page.evaluate(() => [...(window.__okulumsunE2E?.istenenKlipler ?? [])]);
+  // Kabuk klipleri (`ui.hosgeldin`, tembel parça 800 ms'yi aşarsa KG-110 `ui.hazirlaniyor`) tur-yazilis.spec.ts ve
+  // tur-etkinlik.spec.ts ile aynı şekilde süzülür; başka her klip (özellikle `tur.*`) hâlâ başarısızlıktır.
+  const KABUK_KLIPLERI = new Set(['ui.hosgeldin', 'ui.hazirlaniyor']);
+  const klipler = () =>
+    page
+      .evaluate(() => [...(window.__okulumsunE2E?.istenenKlipler ?? [])])
+      .then((l) => l.filter((k) => !KABUK_KLIPLERI.has(k)));
   const klipOnce = await klipler();
   await page.getByRole('button', { name: 'Görseller' }).click();
   const katalog = page.locator('[data-tur-gorsel-katalogu="1"]');
@@ -46,16 +52,18 @@ test('görseller kataloğu: 1. grup tam ve yüklü, siyah-beyaz, grup geçişi; 
   expect(await resimler.first().evaluate((i) => getComputedStyle(i).filter)).toBe('grayscale(1)');
 
   await page.waitForTimeout(300);
-  await page.getByRole('button', { name: /^2\. grup/ }).click();
-  await expect(page.locator('[data-tur-gorsel-katalogu="1"]')).toHaveCount(0);
-  let ikinci = 0;
-  try {
-    ikinci = dizin(2).gorseller.length;
-  } catch {
-    ikinci = 0;
+  for (const grup of [2, 3, 4, 5]) {
+    await page.getByRole('button', { name: new RegExp(`^${grup}\\. grup`) }).click();
+    await expect(page.locator(`[data-tur-gorsel-katalogu="${grup - 1}"]`)).toHaveCount(0);
+    const grupBeklenen = dizin(grup).gorseller;
+    const grupResimleri = page.locator(`[data-tur-gorsel-katalogu="${grup}"] img[data-tur-gorsel]`);
+    await expect(grupResimleri).toHaveCount(grupBeklenen.length);
+    await expect
+      .poll(() => grupResimleri.evaluateAll((l) => l.filter((i) => (i as HTMLImageElement).naturalWidth > 0).length))
+      .toBe(grupBeklenen.length);
+    const grupAltlari = await grupResimleri.evaluateAll((l) => l.map((i) => (i as HTMLImageElement).alt));
+    expect(grupAltlari).toEqual(grupBeklenen.map((g) => g.sozcuk));
   }
-  if (ikinci > 0) await expect(page.locator('[data-tur-gorsel-katalogu="2"] img')).toHaveCount(ikinci);
-  else await expect(page.getByRole('status')).toHaveText('Bu grubun görselleri henüz yok.');
 
   expect(agIhlalleri(ag.istekler, new URL(TUR_URL).origin)).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
