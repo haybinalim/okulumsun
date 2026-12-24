@@ -25,7 +25,8 @@ import { turEkraniAc, turEkraniKapat, type TurEkrani } from './turEkraniDurumu';
 import type { TurKagitIstegi } from './kagit/turKagidi';
 import { turKumeYaz, useTurKume } from './turKume';
 import { sinifAyariGuncelle, sinifAyariOku } from './sinifAyariDepo';
-import { Baslik, ekranStili } from './turOrtak';
+import { Baslik } from './turOrtak';
+import { ekranStili } from './turStil';
 import { mebKitapMetni } from '../../content/dersler/tur/mebKitap';
 import { bugunkuSes, sikDugme } from './ogretmenOrtak';
 
@@ -286,10 +287,12 @@ function akisSirasiOku(): readonly AkisBasamagi[] {
   return akisSirasiCoz(bellekteSira ?? sinifAyariOku().akis ?? PROGRAM_SIRASI) ?? AKIS_BASAMAKLARI;
 }
 
-/** Basamağın açtığı ekranlar (düğme adı + ekran); öğretmen etkinliği ve Dalga C basamağında boş. */
+/** Basamağın açtığı ekranlar (düğme adı + ekran); yalnız öğretmen etkinliği basamağında boş. */
 function basamakEylemleri(b: AkisBasamagi, ses: string): { ad: string; ekran: TurEkrani }[] {
   const geri: TurEkrani = { ekran: 'akis' };
   const h = b.hedef;
+  if (h.tur === 'hissettirme')
+    return [{ ad: `Tekerleme (${ses})`, ekran: { ekran: 'hissettirme', harf: ses, geri } }];
   if (h.tur === 'etkinlik')
     return [
       ...h.sablonlar.map((s) => ({
@@ -349,11 +352,6 @@ export function GununAkisi() {
               >
                 <strong>{b.ad}:</strong> <span style={{ color: 'var(--color-ink-soft, #6B6B6B)' }}>{b.aciklama}</span>
               </span>
-              {b.hedef.tur === 'dalgaC' && (
-                <span data-dalga-c="" style={{ padding: '0.1em 0.5em', border: '2px dashed currentColor', borderRadius: 8, whiteSpace: 'nowrap' }}>
-                  Dalga C
-                </span>
-              )}
               {eylemler.map((e) => (
                 <BigButton
                   key={e.ad}

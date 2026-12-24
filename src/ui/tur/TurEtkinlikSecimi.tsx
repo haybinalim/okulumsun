@@ -30,7 +30,8 @@ import { useTurKume } from './turKume';
 import { KumeDuzenleyici } from './TurOgretmen';
 import { kucukDugme } from './ogretmenOrtak';
 import { useTurHavuzu } from './useTurHavuzu';
-import { Baslik, ekranStili } from './turOrtak';
+import { Baslik } from './turOrtak';
+import { ekranStili } from './turStil';
 
 let sonSecim: { sablon: TurSablonKodu; zorluk: TurZorluk } = { sablon: 'T-02', zorluk: 1 };
 

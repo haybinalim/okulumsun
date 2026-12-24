@@ -65,7 +65,10 @@ const dizinDokumu = (): string[] => {
   const t: string[] = [];
   const gez = (d: string, on = '') => {
     if (!existsSync(d)) return;
-    for (const e of readdirSync(d, { withFileTypes: true })) (e.isDirectory() ? gez(path.join(d, e.name), `${on}${e.name}/`) : t.push(`${on}${e.name}`));
+    for (const e of readdirSync(d, { withFileTypes: true })) {
+      if (e.isDirectory()) gez(path.join(d, e.name), `${on}${e.name}/`);
+      else t.push(`${on}${e.name}`);
+    }
   };
   gez(DOSYALAR());
   return t.sort();

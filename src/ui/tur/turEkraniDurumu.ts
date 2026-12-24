@@ -31,6 +31,8 @@ export type TurEkrani =
   | { readonly ekran: 'koro'; readonly geri?: TurEkrani }
   /** "Metni oku" model okuma (E2, Adım 80): tahta gösterimi, sözcük sözcük vurgu + "Dinle"; `geri` gösterimi açan ekran. */
   | { readonly ekran: 'metin'; readonly geri?: TurEkrani }
+  /** Ses hissettirme (M-2, Dalga C): tekerleme ve koro/yankı tahta gösterimi; `geri` gösterimi açan ekran. */
+  | { readonly ekran: 'hissettirme'; readonly harf?: string; readonly geri?: TurEkrani }
   /** Kaynaklar (Okuma Yazma): program, TemelYazi, özgün içerik, ses kaynağı. */
   | { readonly ekran: 'kaynaklar' }
   /** Set akışı: adımlar sırayla (çocuk yüzeyi); `geri` seti açan ekran. */
@@ -117,6 +119,13 @@ export function turAcilisEkrani(arama: string): TurEkrani | null {
   if (ev !== null) return { ekran: 'ev', kod: ev };
   // Öğretmen ekranları doğrudan (yer imi, e2e): `?ders=tur&ekran=akis`.
   const ogretmenEkrani = p.get('ekran');
+  if (ogretmenEkrani === 'hissettirme') {
+    const harf = p.get('harf');
+    return {
+      ekran: 'hissettirme',
+      ...(harf && /^[abcçdefgğhıijklmnoöprsştuüvyz]$/u.test(harf) ? { harf } : {}),
+    };
+  }
   if (
     ogretmenEkrani === 'akis' ||
     ogretmenEkrani === 'harfler' ||

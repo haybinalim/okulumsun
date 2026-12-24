@@ -134,6 +134,8 @@ describe('görsel verisi', () => {
     boyutlar.set('icerik/cumleler.json', 1);
     // Adım 80: okuma metinleri çekirdekte.
     boyutlar.set('icerik/metinler.json', 1);
+    // Dalga C: M-2 ses hissettirme tekerlemeleri çekirdekte.
+    boyutlar.set('icerik/tekerlemeler.json', 1);
     // Adım 71: veli kartı çekirdekte.
     boyutlar.set('veli-karti.json', 1);
     const o = veriyiOlc(boyutlar, manifest);

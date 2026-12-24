@@ -1,17 +1,4 @@
-import { HARF_GRUPLARI } from '../../content/dersler/tur/alfabe';
-
-/** Türkçe ekranlarının ortak parçaları (Adım 64–65). YALNIZ bayraklı derlemede. */
-export const ekranStili = {
-  height: '100%',
-  display: 'flex',
-  flexDirection: 'column',
-  alignItems: 'center',
-  gap: 'var(--size-gap)',
-  padding: 'var(--size-edge)',
-  paddingBottom: 'var(--size-edge-bottom)',
-  boxSizing: 'border-box',
-} as const;
-
+/** Türkçe ekranlarının ortak başlık bileşeni (Adım 64–65). YALNIZ bayraklı derlemede. */
 export function Baslik({ baslik, alt }: { baslik: string; alt?: string }) {
   return (
     <header data-yetiskin="" style={{ textAlign: 'center', flex: '0 0 auto' }}>
@@ -24,5 +11,3 @@ export function Baslik({ baslik, alt }: { baslik: string; alt?: string }) {
     </header>
   );
 }
-
-export const SEKME_SAYISI = HARF_GRUPLARI.length + 1;

@@ -116,13 +116,19 @@ test('günün akışı: sıra değişir ve sınıf ayarında kalır; basamaklar 
     const liste = page.getByRole('list', { name: 'Basamaklar' });
     await expect(liste).toHaveAttribute('data-akis-sirasi', '12345678');
     await geometriTemiz(page, `${g.ad} günün akışı`);
-    await expect(page.locator('[data-basamak="1"] [data-dalga-c]')).toBeVisible();
+    await expect(page.locator('[data-basamak="1"] [data-dalga-c]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Ses hissettirme: Tekerleme (l)', exact: true }).click();
+    await expect(page.locator('[data-ses-hissettirme="l"]')).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Geri' }).click();
+    await expect(page.locator('[data-tur-ekrani="akis"]')).toBeVisible();
     await page.getByRole('button', { name: 'Ses hissettirme: aşağı taşı' }).click();
     await expect(liste).toHaveAttribute('data-akis-sirasi', '21345678');
     expect(JSON.parse((await anahtarlar(page)).sinif ?? '{}')).toMatchObject({ v: 1, akis: '21345678' });
     // T-01 → etkinlik; Geri akışa. Adım 79: aynı basamakta sesin yeri (T-18) ve eşleştirme (T-19); yazılışta T-09, T-20.
     await page.getByRole('button', { name: 'Sesin geçtiği görseli seçme: T-01' }).click();
     await expect(page.locator('[data-tur-ekrani="etkinlik"]')).toBeVisible();
+    await page.waitForTimeout(400); // kalıcı Geri (GezinmeCubugu): BigButton çift dokunma soğuması
     await page.getByRole('button', { name: 'Geri' }).click();
     await expect(page.locator('[data-tur-ekrani="akis"]')).toBeVisible();
     for (const [ad, kod] of [['Sesin geçtiği görseli seçme', 'T-18'], ['Yazılış gösterimi', 'T-09'], ['Hece ve sözcük', 'T-17'], ['Dikte', 'T-16']] as const)
@@ -147,6 +153,7 @@ test('günün akışı: sıra değişir ve sınıf ayarında kalır; basamaklar 
     // Kâğıt basamakları önizleme açar; Geri akışa.
     await page.getByRole('button', { name: 'Kâğıt ve gözlem formu: Gözlem' }).click();
     await expect(page.locator('[data-tur-ekrani="kagit"]')).toBeVisible();
+    await page.waitForTimeout(400); // kalıcı Geri (GezinmeCubugu): BigButton çift dokunma soğuması
     await page.getByRole('button', { name: 'Geri' }).click();
     // Yeniden açılışta sıra korunur; programdaki sıraya dönülebilir.
     await turGiris(page, g.cihaz);

@@ -116,6 +116,19 @@ export const MetinSema = z.strictObject({
   teyit: z.enum(['bekliyor', 'tamam']).optional(),
 });
 
+/**
+ * M-2 ses hissettirme tekerlemesi (`ders-verisi/tur/icerik/tekerlemeler.json`): her harf için 2–4 satırlık özgün
+ * Türkçe tekerleme ve satırlarda birebir geçen 3–4 örnek sözcük (D-28; öğretmen teyidi bekler).
+ */
+export const TekerlemeSema = z.strictObject({
+  id: Kimlik,
+  harf: GirisHarfi,
+  grup: z.number().int().min(1).max(5),
+  satirlar: z.array(z.string().min(2)).min(2).max(4),
+  ornekSozcukler: z.array(z.string().min(2)).min(3).max(4),
+  teyit: z.enum(['bekliyor', 'tamam']).optional(),
+});
+
 export const SABLON_KODLARI = [
   'T-01', 'T-02', 'T-03', 'T-04', 'T-05', 'T-06', 'T-07', 'T-08',
   'T-09', 'T-10', 'T-11', 'T-12', 'T-13', 'T-14', 'T-15', 'T-16',
@@ -158,6 +171,7 @@ export const TurIcerikDosyasiSema = z.strictObject({
   sozcukler: z.array(SozcukSema).default([]),
   cumleler: z.array(CumleSema).default([]),
   metinler: z.array(MetinSema).default([]),
+  tekerlemeler: z.array(TekerlemeSema).default([]),
   etkinlikler: z.array(EtkinlikSema).default([]),
 });
 
@@ -166,6 +180,7 @@ export type TurHece = z.infer<typeof HeceSema>;
 export type TurSozcuk = z.infer<typeof SozcukSema>;
 export type TurCumle = z.infer<typeof CumleSema>;
 export type TurMetin = z.infer<typeof MetinSema>;
+export type TurTekerleme = z.infer<typeof TekerlemeSema>;
 export type TurEtkinlik = z.infer<typeof EtkinlikSema>;
 export type TurIcerikDosyasi = z.infer<typeof TurIcerikDosyasiSema>;
 

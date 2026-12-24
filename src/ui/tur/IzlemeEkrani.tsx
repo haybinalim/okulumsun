@@ -19,7 +19,7 @@ import { SatirDizgesi } from './SatirDizgesi';
 import { YazilisGlifi } from './YazilisGlifi';
 import { cerceve, glifAdi, glifAnahtari, KALEM, KESIK_DIZISI, SATIR, yolVerisi, yonOku, type Nokta } from './hamleCizim';
 import { hamleyiDegerlendir, IZLEME_BASI, IZLEME_ESIKLERI, izlemeIlerle, type IzlemeDurumu } from './izleme';
-import { ekranStili } from './turOrtak';
+import { ekranStili } from './turStil';
 
 const MUREKKEP = '#2B2B2B';
 const COCUK = '#1D4ED8';

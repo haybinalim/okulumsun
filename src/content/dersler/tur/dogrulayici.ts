@@ -25,11 +25,11 @@ import {
 import { hecele, heceTuru } from './heceleme';
 import { TUR_TANI_ETIKETI_LISTESI } from './sablonlar/celdiriciler';
 import { dekodlanabilirMi, girisNoktasi, harfSirasi, resmiKume } from './ogretilenKume';
-import type { TurCumle, TurEtkinlik, TurHece, TurIcerikDosyasi, TurMetin, TurSozcuk } from '../../schema/turIcerik';
+import type { TurCumle, TurEtkinlik, TurHece, TurIcerikDosyasi, TurMetin, TurSozcuk, TurTekerleme } from '../../schema/turIcerik';
 
 export type KuralKodu =
   | 'D-01' | 'D-02' | 'D-03' | 'D-04' | 'D-05' | 'D-06' | 'D-07' | 'D-08' | 'D-09' | 'D-10'
-  | 'D-11' | 'D-12' | 'D-13' | 'D-14' | 'D-15' | 'D-20' | 'D-23' | 'D-26' | 'D-27'; // prettier-ignore
+  | 'D-11' | 'D-12' | 'D-13' | 'D-14' | 'D-15' | 'D-20' | 'D-23' | 'D-26' | 'D-27' | 'D-28'; // prettier-ignore
 
 export interface Ihlal {
   readonly kural: KuralKodu;
@@ -264,6 +264,67 @@ function metinleriDenetle(metinler: readonly TurMetin[], kimlikler: Set<string>,
   }
 }
 
+/**
+ * M-2 ses hissettirme tekerlemeleri (D-28, Dalga C): 29 harfin tamamı kapsanır; her satır izinli karakterlerden oluşur,
+ * tek başına ünsüz değildir ve `!` içermez; hedef harf tekerlemede en az 4 kez geçer; örnek sözcüklerin hepsi küçük
+ * harfli, hedef harfi içeren ve tekerlemede birebir geçen sözcüklerdir. Öğretmen teyidi bekleyen öğe geliştirmede
+ * uyarı (D-14), yayında hata olur.
+ */
+function tekerlemeleriDenetle(tekerlemeler: readonly TurTekerleme[], yayin: boolean, s: DogrulamaSonucu): void {
+  const gorulenHarfler = new Set<string>();
+  let teyitsiz = 0;
+  for (const t of tekerlemeler) {
+    const h = (mesaj: string) => s.hatalar.push({ kural: 'D-28', oge: t.id, mesaj });
+    if (gorulenHarfler.has(t.harf)) h(`"${t.harf}" harfi için birden fazla tekerleme var.`);
+    gorulenHarfler.add(t.harf);
+    if (t.grup !== harfGrubu(t.harf)) h(`grup ${t.grup}, "${t.harf}" harfinin grubu ${harfGrubu(t.harf)}.`);
+
+    t.satirlar.forEach((satir, i) => {
+      const id = `${t.id}.s${i + 1}`;
+      karakterDenetle(id, satir, s.hatalar);
+      if (yalnizUnsuzMu(satir))
+        s.hatalar.push({ kural: 'D-11', oge: id, mesaj: `tekerleme satırı tek başına ünsüz ("${satir}").` });
+      if (satir.includes('!')) h(`"${satir}": tekerleme satırında ünlem kullanılmaz.`);
+      const son = satir.at(-1) ?? '';
+      const sonSatir = i === t.satirlar.length - 1;
+      if (sonSatir ? !['.', '?'].includes(son) : !['.', ',', '?'].includes(son))
+        h(`"${satir}": ${sonSatir ? 'son satır "." veya "?"' : 'satır ".", "," veya "?"'} ile biter.`);
+      const say = sozcukleri(satir).length;
+      if (say < 2 || say > 7) h(`"${satir}": ${say} sözcük; satır 2–7 sözcük olmalı.`);
+    });
+
+    const tum = trKucuk(t.satirlar.join(' '));
+    const harfSayisi = [...tum].filter((c) => c === t.harf).length;
+    if (harfSayisi < 4) h(`"${t.harf}" harfi tekerlemede ${harfSayisi} kez geçiyor (en az 4 olmalı).`);
+
+    const satirSozcukleri = new Set(t.satirlar.flatMap((x) => sozcukleri(trKucuk(x)).map((w) => w.split("'")[0])));
+    const gorulenOrnek = new Set<string>();
+    for (const w of t.ornekSozcukler) {
+      if (![...w].every((c) => harfMi(c) && !buyukMu(c)))
+        h(`örnek sözcük "${w}" tamamen küçük Türkçe harflerden oluşmalı.`);
+      if (!w.includes(t.harf)) h(`örnek sözcük "${w}" hedef "${t.harf}" harfini içermeli.`);
+      if (yalnizUnsuzMu(w)) s.hatalar.push({ kural: 'D-11', oge: t.id, mesaj: `örnek sözcük "${w}" tek başına ünsüz.` });
+      if (!satirSozcukleri.has(w)) h(`örnek sözcük "${w}" tekerleme satırlarında birebir geçmiyor.`);
+      if (gorulenOrnek.has(w)) h(`örnek sözcük "${w}" tekrar ediyor.`);
+      gorulenOrnek.add(w);
+    }
+
+    if (t.teyit !== 'tamam') teyitsiz++;
+  }
+  for (const harf of OGRETIM_SIRASI) {
+    if (!gorulenHarfler.has(harf))
+      s.hatalar.push({ kural: 'D-28', oge: 'tekerlemeler', mesaj: `"${harf}" harfi için tekerleme eksik (29/29 gerekir).` });
+  }
+  if (teyitsiz > 0) {
+    const ihlal: Ihlal = {
+      kural: 'D-14',
+      oge: 'tekerlemeler',
+      mesaj: `${teyitsiz} tekerlemede öğretmen teyidi yok (yayından önce iki öğretmen teyidi zorunlu).`,
+    };
+    (yayin ? s.hatalar : s.uyarilar).push(ihlal);
+  }
+}
+
 function heceleriDenetle(
   heceler: readonly TurHece[],
   sozcukler: ReadonlyMap<string, TurSozcuk>,
@@ -405,10 +466,11 @@ export function turIceriginiDogrula(d: TurIcerikDosyasi, secenekler: DogrulamaSe
     s.hatalar.push({ kural: 'D-20', oge: 'dosya', mesaj: `programSurumu ${d.programSurumu} ≠ ${PROGRAM_SURUMU}.` });
   s.hatalar.push(...harfEnvanteriniDenetle());
 
-  // Şemadan geçmemiş (ham) dosya `metinler` taşımayabilir (varsayılan şemada []): eski testler ve araçlar için.
+  // Şemadan geçmemiş (ham) dosya `metinler` veya `tekerlemeler` taşımayabilir (varsayılan şemada []): eski testler ve araçlar için.
   const metinler = d.metinler ?? [];
+  const tekerlemeler = d.tekerlemeler ?? [];
   const kimlikler = new Set<string>();
-  for (const o of [...d.harfler, ...d.heceler, ...d.sozcukler, ...d.cumleler, ...metinler, ...d.etkinlikler]) {
+  for (const o of [...d.harfler, ...d.heceler, ...d.sozcukler, ...d.cumleler, ...metinler, ...tekerlemeler, ...d.etkinlikler]) {
     if (kimlikler.has(o.id)) s.hatalar.push({ kural: 'D-20', oge: o.id, mesaj: 'kimlik tekil değil.' });
     kimlikler.add(o.id);
   }
@@ -465,6 +527,7 @@ export function turIceriginiDogrula(d: TurIcerikDosyasi, secenekler: DogrulamaSe
   }
 
   metinleriDenetle(metinler, kimlikler, secenekler.yayin === true, s);
+  if (tekerlemeler.length > 0) tekerlemeleriDenetle(tekerlemeler, secenekler.yayin === true, s);
 
   for (const e of d.etkinlikler) etkinligiDenetle(e, gorselSozcukleri, s);
 

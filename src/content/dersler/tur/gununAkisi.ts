@@ -4,7 +4,7 @@
  * Basamaklar programın ses öğretimi sırasıdır (TYMM Türkçe 2026, ilk okuma yazma basamakları). Sıra öğretmence
  * değiştirilebilir (K-OY-20: öğretmen sırayı ve hızı yönetir). Sıra, sınıf düzeyi ayarın içinde 8 haneli bir dizgedir
  * ("12345678"); geçersiz dizge programdaki sıraya döner. Her basamak uygulamada var olan bir ekrana bağlanır ya da
- * yalnız öğretmen etkinliğidir; ses hissettirme (M-2) Dalga C'ye kalmıştır.
+ * yalnız öğretmen etkinliğidir; ses hissettirme (M-2) Dalga C'de eklendi.
  */
 
 export type AkisBasamakKodu = '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8';
@@ -18,7 +18,7 @@ export type AkisSablonu =
 
 /** Basamağın açtığı ekran türü (ekran durumu kullanıcı arayüzünde kurulur; burada yalnız tür). */
 export type AkisHedefi =
-  | { readonly tur: 'dalgaC' }
+  | { readonly tur: 'hissettirme' }
   | { readonly tur: 'ogretmen' }
   /**
    * `koro`: aynı basamakta koro / yankılayıcı okuma (M-3, Adım 74) da açılır; `metin`: "Metni oku" model okuma
@@ -37,7 +37,7 @@ export interface AkisBasamagi {
 }
 
 export const AKIS_BASAMAKLARI: readonly AkisBasamagi[] = [
-  { kod: '1', ad: 'Ses hissettirme', aciklama: 'Tekerleme ve koro (M-2)', hedef: { tur: 'dalgaC' } },
+  { kod: '1', ad: 'Ses hissettirme', aciklama: 'Bugünkü ses için tekerleme ve koro (M-2)', hedef: { tur: 'hissettirme' } },
   {
     kod: '2',
     ad: 'Sesin geçtiği görseli seçme',

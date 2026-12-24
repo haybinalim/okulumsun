@@ -18,7 +18,8 @@ import { turEkraniAc, turEkraniKapat, type TurEkrani as TurEkraniDurumu } from '
 import { useHamleVerisi } from './useHamleVerisi';
 import { YazilisGlifi } from './YazilisGlifi';
 import { KagitMenusu, KagitOnizleme, KagitSecimi, SetKagitDugmeleri } from './TurKagitEkranlari';
-import { Baslik, ekranStili, SEKME_SAYISI } from './turOrtak';
+import { Baslik } from './turOrtak';
+import { ekranStili, SEKME_SAYISI } from './turStil';
 import { GorselKatalogu } from './TurGorselEkrani';
 import { TurEtkinlikEkrani } from './TurEtkinlikEkrani';
 import { EtkinlikSecimi } from './TurEtkinlikSecimi';
@@ -27,10 +28,11 @@ import { GununAkisi, HarfDuzenleme, OgretmenGiris } from './TurOgretmen';
 import { SesPlani, SetAkisi, SetHazirla } from './TurPlanSet';
 import { EvAcilisi, TurEveGonder, TurKaynaklar } from './TurEv';
 import { evKipiMi } from './sinifAyariDepo';
-import { sikDugme } from './ogretmenOrtak';
+import { bugunkuSes, sikDugme } from './ogretmenOrtak';
 import { useTurKume } from './turKume';
 import { useCumleVerisi } from './useCumleVerisi';
 import { useMetinVerisi } from './useMetinVerisi';
+import { turVerisiniOku } from '../../content/dersler/tur/veriYukleyici';
 import { turKlipleriniIste, turSesiniDurdur } from './turSes';
 
 /** M-3 koro / yankılayıcı okuma: ayrı tembel parça (`KoroOkuma-*.js`, KG-156). */
@@ -67,6 +69,19 @@ function MetinKabugu() {
   );
 }
 
+/** M-2 ses hissettirme (tekerleme ve koro, Dalga C): ayrı tembel parça (`SesHissettirme-*.js`, KG-156). */
+const SesHissettirme = lazy(() => import('./cumle/SesHissettirme'));
+
+/** Hissettirme kabuğu: küme, başlık, stil ve veri okuyucu buradan geçer (parça ortak modül içe aktarmaz). */
+function HissettirmeKabugu({ harf }: { harf?: string }) {
+  const kume = useTurKume();
+  return (
+    <Suspense fallback={null}>
+      <SesHissettirme ilkHarf={harf ?? bugunkuSes(kume)} ekranStili={ekranStili} Baslik={Baslik} veriOku={turVerisiniOku} />
+    </Suspense>
+  );
+}
+
 export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; profil: DeviceProfile }) {
   // Eve link cihazı (veli/çocuk): ev açılışı köktür; set ekranlarının Geri ve Ana menüsü ona döner, öğretmen
   // ekranlarına ve uygulamanın ana ekranına yol yoktur. Ev açılışında gezinme düğmesi çizilmez.
@@ -81,7 +96,7 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
     else if (ekran.ekran === 'eveGonder') turEkraniAc({ ekran: 'setHazirla' });
     else if (ekran.ekran === 'kagitSecimi') turEkraniAc({ ekran: 'kagitlar' });
     else if (ekran.ekran === 'etkinlik') turEkraniAc(ekran.geri ?? { ekran: 'etkinlikler' });
-    else if (ekran.ekran === 'koro' || ekran.ekran === 'metin') turEkraniAc(ekran.geri ?? { ekran: 'giris' });
+    else if (ekran.ekran === 'koro' || ekran.ekran === 'metin' || ekran.ekran === 'hissettirme') turEkraniAc(ekran.geri ?? { ekran: 'giris' });
     else if (ekran.ekran === 'giris') turEkraniKapat();
     else turEkraniAc({ ekran: 'giris' });
   };
@@ -136,6 +151,8 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
           <KoroKabugu />
         ) : ekran.ekran === 'metin' ? (
           <MetinKabugu />
+        ) : ekran.ekran === 'hissettirme' ? (
+          <HissettirmeKabugu harf={ekran.harf} />
         ) : ekran.ekran === 'kagit' ? (
           <KagitOnizleme istek={ekran.istek} eve={ekran.eve} />
         ) : (
