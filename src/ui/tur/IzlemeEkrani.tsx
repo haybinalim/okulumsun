@@ -216,3 +216,5 @@ export function IzlemeEkrani({ glif, profil }: { glif: TurHamleGlifi; profil: De
     </main>
   );
 }
+
+export default IzlemeEkrani;

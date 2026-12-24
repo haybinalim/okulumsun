@@ -222,3 +222,35 @@ test('haftalık ses planı: bu hafta işaretli, "Bu haftayı uygula" bugünkü s
     await ctx.close();
   }
 });
+
+test('ikincil ekranlar tembel iner: girişte yok, ekran açılınca yüklenir', async ({ page }, bilgi) => {
+  test.skip(bilgi.project.name !== 'board', 'ağ parça ayrıştırması cihazdan bağımsız; bir projede yeter');
+  test.setTimeout(90_000);
+  const izlenen = ['TurKagitEkranlari', 'TurArsivKagidi', 'TurEv', 'IzlemeEkrani', 'TurGorselEkrani', 'TurSesPlani'] as const;
+  const desen = (ad: string) => new RegExp(`/assets/${ad}-[^/]+\\.js$|/ui/tur/(?:kagit/)?${ad}\\.tsx(\\?|$)`);
+  const indirilen: string[] = [];
+  page.on('request', (r) => {
+    const url = r.url();
+    if (izlenen.some((ad) => desen(ad).test(url))) indirilen.push(url);
+  });
+
+  await turGiris(page, 'board');
+  expect(indirilen, 'girişte ikincil tembel parçalar inmemeli').toEqual([]);
+
+  const adimlar = [
+    { dugme: 'Haftalık ses planı', ekran: () => page.getByRole('main', { name: 'Haftalık ses planı' }), parcalar: ['TurSesPlani'] },
+    { dugme: 'Görseller', ekran: () => page.getByRole('main', { name: 'Görseller' }), parcalar: ['TurGorselEkrani'] },
+    { dugme: 'Kâğıtlar', ekran: () => page.getByRole('main', { name: 'Kâğıtlar' }), parcalar: ['TurKagitEkranlari', 'TurArsivKagidi'] },
+    { dugme: 'Kaynaklar', ekran: () => page.getByRole('main', { name: 'Kaynaklar (Okuma Yazma)' }), parcalar: ['TurEv'] },
+  ] as const;
+
+  for (const adim of adimlar) {
+    await page.getByRole('button', { name: adim.dugme }).click();
+    await expect(adim.ekran()).toBeVisible();
+    for (const ad of adim.parcalar)
+      expect(indirilen.some((u) => desen(ad).test(u)), `${adim.dugme}: ${ad} parçası inmeli`).toBe(true);
+    await page.waitForTimeout(400); // kalıcı Geri: BigButton çift dokunma soğuması
+    await page.getByRole('button', { name: 'Geri' }).click();
+    await expect(page.getByRole('main', { name: 'Okuma Yazma' })).toBeVisible();
+  }
+});
