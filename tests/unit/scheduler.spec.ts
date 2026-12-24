@@ -161,27 +161,64 @@ describe('oturum seçici — plan §15', () => {
     }
   });
 
-  it('1000 simüle oturum — kova oranları ±%5', () => {
-    // Biraz ilerleme kaydetmiş bir profil.
-    const kayitlar = new Map<SkillId, MasteryRecord>();
-    // 3 düğüm mastered, 2 learning, 2 yeni (ready).
-    kayitlar.set(DUGUMLER[0].id, masteredKayit(DUGUMLER[0].id));
-    kayitlar.set(DUGUMLER[1].id, masteredKayit(DUGUMLER[1].id));
-    kayitlar.set(DUGUMLER[2].id, masteredKayit(DUGUMLER[2].id));
-    // Learning düğümleri.
-    let lk1 = yeniKayit(DUGUMLER[3].id);
-    lk1 = masteryGuncelle(lk1, {
-      skillIds: [DUGUMLER[3].id], dogru: true, kullanilanYardimKademesi: 0,
-      latencyMs: 1000, estimatedSec: 5, nodeDifficulty: 3, tani: null, zamanMs: 1000,
-    });
-    kayitlar.set(DUGUMLER[3].id, lk1);
-    let lk2 = yeniKayit(DUGUMLER[4].id);
-    lk2 = masteryGuncelle(lk2, {
-      skillIds: [DUGUMLER[4].id], dogru: true, kullanilanYardimKademesi: 0,
-      latencyMs: 1000, estimatedSec: 5, nodeDifficulty: 3, tani: null, zamanMs: 1000,
-    });
-    kayitlar.set(DUGUMLER[4].id, lk2);
-    // DUGUMLER[5] ve [6] — ready (kayıt yok, isEntryPoint).
+  it('1000 simüle oturum — kova oranları ±%5 (gerçekçi yıl ortası profil)', () => {
+    const simdiMs = 10 * GUN + 5000;
+    const profilDuzen: readonly SkillNode[] = [
+      testDugum('mat.test.m1' as SkillId, { tema: 1 }),
+      testDugum('mat.test.m2' as SkillId, { tema: 2 }),
+      testDugum('mat.test.m3' as SkillId, { tema: 3 }),
+      testDugum('mat.test.l1' as SkillId, { tema: 4 }),
+      testDugum('mat.test.l2' as SkillId, { tema: 5 }),
+      testDugum('mat.test.l3' as SkillId, { tema: 6 }),
+      testDugum('mat.test.l4' as SkillId, { tema: 7 }),
+      testDugum('mat.test.l5' as SkillId, { tema: 1 }),
+      testDugum('mat.test.n1' as SkillId, { tema: 2 }),
+      testDugum('mat.test.n2' as SkillId, { tema: 3 }),
+      testDugum('mat.test.r1' as SkillId, { tema: 4 }),
+      testDugum('mat.test.r2' as SkillId, { tema: 5 }),
+    ];
+
+    const dogruGuncelle = (k: MasteryRecord, zamanMs: number) =>
+      masteryGuncelle(k, {
+        skillIds: [k.skillId],
+        dogru: true,
+        kullanilanYardimKademesi: 0,
+        latencyMs: 1000,
+        estimatedSec: 5,
+        nodeDifficulty: 3,
+        tani: null,
+        zamanMs,
+      });
+
+    const tazeMastered = (id: SkillId) => {
+      let k = yeniKayit(id);
+      for (let i = 0; i < 3; i++) k = dogruGuncelle(k, 9 * GUN + i * 1000);
+      for (let i = 0; i < 2; i++) k = dogruGuncelle(k, 10 * GUN + i * 1000);
+      return k;
+    };
+    const learning = (id: SkillId) => {
+      let k = yeniKayit(id);
+      for (let i = 0; i < 2; i++) k = dogruGuncelle(k, 10 * GUN + i * 1000);
+      return k;
+    };
+    const review = (id: SkillId) => {
+      let k = yeniKayit(id);
+      for (let i = 0; i < 2; i++) k = dogruGuncelle(k, 5 * GUN + i * 1000);
+      return k;
+    };
+
+    const kayitlar = new Map<SkillId, MasteryRecord>([
+      ['mat.test.m1' as SkillId, tazeMastered('mat.test.m1' as SkillId)],
+      ['mat.test.m2' as SkillId, tazeMastered('mat.test.m2' as SkillId)],
+      ['mat.test.m3' as SkillId, tazeMastered('mat.test.m3' as SkillId)],
+      ['mat.test.l1' as SkillId, learning('mat.test.l1' as SkillId)],
+      ['mat.test.l2' as SkillId, learning('mat.test.l2' as SkillId)],
+      ['mat.test.l3' as SkillId, learning('mat.test.l3' as SkillId)],
+      ['mat.test.l4' as SkillId, learning('mat.test.l4' as SkillId)],
+      ['mat.test.l5' as SkillId, learning('mat.test.l5' as SkillId)],
+      ['mat.test.r1' as SkillId, review('mat.test.r1' as SkillId)],
+      ['mat.test.r2' as SkillId, review('mat.test.r2' as SkillId)],
+    ]);
 
     const kovaSayaci: Record<string, number> = {
       warmup: 0, frontier: 0, new: 0, review: 0, kapanis: 0, remediation: 0,
@@ -189,32 +226,141 @@ describe('oturum seçici — plan §15', () => {
     let toplamSoru = 0;
 
     for (let i = 0; i < 1000; i++) {
-      const girdi = bosGirdi({
-        kayitlar,
-        oturumTohumu: i * 1000 + 42,
-        simdiMs: i * GUN,
-      });
-      const sonuc = oturumPlanla(girdi);
+      const sonuc = oturumPlanla(
+        bosGirdi({
+          duzen: profilDuzen,
+          kayitlar,
+          oturumTohumu: i * 1000 + 42,
+          simdiMs,
+        }),
+      );
+      expect(sonuc).toHaveLength(OTURUM_SORU_SAYISI);
       for (const s of sonuc) {
         kovaSayaci[s.kova] = (kovaSayaci[s.kova] ?? 0) + 1;
         toplamSoru++;
       }
     }
 
-    // Oranları hesapla ve ±%5 toleransla denetle.
     const oran = (kova: string) => (kovaSayaci[kova] ?? 0) / toplamSoru;
-    // Hedefler: warmup ~12.5%, frontier ~50%, new ~12.5%, review ~12.5%, kapanis ~12.5%.
-    // (remediation çoğu oturumda 0.)
-    // Tolerans: ±%5 mutlak (yani 12.5% için 7.5%-17.5%).
-    if (toplamSoru > 0) {
-      // Frontier en büyük kova — ~%50 civarı olmalı.
-      // Diğer kovalar daha küçük; toleransı mutlak %5 alalım.
-      // Bu test yeni profil durumunda gevşek olur (warmup/kapanis soğuk başlangıç).
-      // En azından frontier'in var olduğunu ve hiçbir kovanın %70'i aşmadığını doğrula.
-      expect(oran('frontier')).toBeGreaterThan(0);
-      for (const k of ['warmup', 'frontier', 'new', 'review', 'kapanis']) {
-        expect(oran(k)).toBeLessThan(0.7);
-      }
+    expect(Math.abs(oran('warmup') - 0.125)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(oran('frontier') - 0.5)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(oran('new') - 0.125)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(oran('review') - 0.125)).toBeLessThanOrEqual(0.05);
+    expect(Math.abs(oran('kapanis') - 0.125)).toBeLessThanOrEqual(0.05);
+  });
+
+  it('Sert Kural 1: readingLoadCeiling > readingLevel olan düğüm soğuk başlangıçta bile seçilmez', () => {
+    const okumaIster = testDugum('mat.test.okuma' as SkillId, { readingLoadCeiling: 2 });
+    expect(oturumPlanla(bosGirdi({ duzen: [okumaIster], readingLevel: 0 }))).toEqual([]);
+
+    const erisilebilir = testDugum('mat.test.kolay' as SkillId, { readingLoadCeiling: 0 });
+    const sonuc = oturumPlanla(bosGirdi({ duzen: [okumaIster, erisilebilir], readingLevel: 0 }));
+    expect(sonuc.length).toBeGreaterThan(0);
+    expect(sonuc.every((s) => s.skillId === erisilebilir.id)).toBe(true);
+  });
+
+  it('Sert Kural 2 ve novelty: yeterli aday varken aynı düğüm tek oturumda 3 kezden fazla seçilmez', () => {
+    const kayitlar = new Map<SkillId, MasteryRecord>();
+    for (const d of DUGUMLER) {
+      let k = yeniKayit(d.id);
+      k = masteryGuncelle(k, {
+        skillIds: [d.id], dogru: true, kullanilanYardimKademesi: 0,
+        latencyMs: 1000, estimatedSec: 5, nodeDifficulty: 3, tani: null, zamanMs: 1000,
+      });
+      k = masteryGuncelle(k, {
+        skillIds: [d.id], dogru: true, kullanilanYardimKademesi: 0,
+        latencyMs: 1000, estimatedSec: 5, nodeDifficulty: 3, tani: null, zamanMs: 2000,
+      });
+      kayitlar.set(d.id, k);
+    }
+    for (let t = 0; t < 20; t++) {
+      const sonuc = oturumPlanla(bosGirdi({ kayitlar, oturumTohumu: t + 1, simdiMs: 3000 }));
+      const sayac = new Map<SkillId, number>();
+      for (const s of sonuc) sayac.set(s.skillId, (sayac.get(s.skillId) ?? 0) + 1);
+      for (const adet of sayac.values()) expect(adet).toBeLessThanOrEqual(3);
+    }
+  });
+
+  it('Sert Kural 3: son 2 cevap yanlışsa ara slotlar warmup olur', () => {
+    const kayitlar = new Map<SkillId, MasteryRecord>();
+    for (const d of DUGUMLER) kayitlar.set(d.id, masteredKayit(d.id));
+    const sonuc = oturumPlanla(bosGirdi({ kayitlar, sonCevaplar: [false, false], simdiMs: GUN + 5000 }));
+    expect(sonuc.slice(0, -1).every((s) => s.kova === 'warmup')).toBe(true);
+    expect(sonuc[sonuc.length - 1].kova).toBe('kapanis');
+  });
+
+  it('Sert Kural 4: askıdaki düğüm seçilmez, askı süresi bitince aday olur', () => {
+    const simdiMs = 5 * GUN;
+    const askida: MasteryRecord = {
+      ...masteredKayit(DUGUMLER[0].id),
+      askidaBitis: simdiMs + GUN,
+    };
+    const kayitlar = new Map<SkillId, MasteryRecord>([[DUGUMLER[0].id, askida]]);
+    const sonucAskida = oturumPlanla(bosGirdi({ duzen: DUGUMLER.slice(0, 3), kayitlar, simdiMs }));
+    expect(sonucAskida.some((s) => s.skillId === DUGUMLER[0].id)).toBe(false);
+
+    const bitmis: MasteryRecord = { ...askida, askidaBitis: simdiMs - 1 };
+    const kayitlarBitmis = new Map<SkillId, MasteryRecord>([[DUGUMLER[0].id, bitmis]]);
+    const sonucAcik = oturumPlanla(bosGirdi({ duzen: DUGUMLER.slice(0, 3), kayitlar: kayitlarBitmis, simdiMs }));
+    expect(sonucAcik.some((s) => s.skillId === DUGUMLER[0].id)).toBe(true);
+  });
+
+  it('Sert Kural 5: tek mastered düğüm novelty nedeniyle tükenmiş olsa bile son soru mastered olur', () => {
+    const kayitlar = new Map<SkillId, MasteryRecord>([
+      [DUGUMLER[0].id, masteredKayit(DUGUMLER[0].id)],
+    ]);
+    const sonuc = oturumPlanla(
+      bosGirdi({
+        duzen: [DUGUMLER[0], DUGUMLER[1]],
+        kayitlar,
+        sonCevaplar: [false, false],
+        simdiMs: GUN + 5000,
+      }),
+    );
+    expect(sonuc.length).toBeGreaterThan(0);
+    expect(sonuc[sonuc.length - 1].skillId).toBe(DUGUMLER[0].id);
+  });
+
+  it('remediation tetiklendiğinde 2 remediation ve en çok 2 frontier sorusu planlanır', () => {
+    const kayitlar = new Map<SkillId, MasteryRecord>();
+    for (const d of DUGUMLER.slice(0, 5)) {
+      let k = yeniKayit(d.id);
+      k = masteryGuncelle(k, {
+        skillIds: [d.id], dogru: true, kullanilanYardimKademesi: 0,
+        latencyMs: 1000, estimatedSec: 5, nodeDifficulty: 3, tani: null, zamanMs: 10 * GUN + 1000,
+      });
+      k = masteryGuncelle(k, {
+        skillIds: [d.id], dogru: true, kullanilanYardimKademesi: 0,
+        latencyMs: 1000, estimatedSec: 5, nodeDifficulty: 3, tani: null, zamanMs: 10 * GUN + 2000,
+      });
+      kayitlar.set(d.id, k);
+    }
+    // Boş review kovası frontier'a devretmesin diye bir vadesi gelmiş düğüm ekle.
+    let rev = yeniKayit(DUGUMLER[5].id);
+    rev = masteryGuncelle(rev, {
+      skillIds: [DUGUMLER[5].id], dogru: true, kullanilanYardimKademesi: 0,
+      latencyMs: 1000, estimatedSec: 5, nodeDifficulty: 3, tani: null, zamanMs: 5 * GUN + 1000,
+    });
+    kayitlar.set(DUGUMLER[5].id, rev);
+
+    const sonuc = oturumPlanla(
+      bosGirdi({
+        kayitlar,
+        simdiMs: 10 * GUN + 5000,
+        aktifTaniEtiketi: 'KARDINALITE',
+        sonTaniEtiketleri: ['KARDINALITE', 'KARDINALITE'],
+      }),
+    );
+    expect(sonuc.filter((s) => s.kova === 'remediation')).toHaveLength(2);
+    expect(sonuc.filter((s) => s.kova === 'frontier').length).toBeLessThanOrEqual(2);
+  });
+
+  it('soğuk başlangıçta (7 ready düğüm) new kovasından en fazla 2 farklı yeni düğüm seçilir', () => {
+    for (let t = 0; t < 30; t++) {
+      const sonuc = oturumPlanla(bosGirdi({ oturumTohumu: t + 100 }));
+      expect(sonuc).toHaveLength(OTURUM_SORU_SAYISI);
+      const yeniKovaDugumleri = new Set(sonuc.filter((s) => s.kova === 'new').map((s) => s.skillId));
+      expect(yeniKovaDugumleri.size).toBeLessThanOrEqual(2);
     }
   });
 

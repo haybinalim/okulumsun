@@ -23,6 +23,7 @@ import { Kaynaklar } from './ui/screens/Kaynaklar';
 import { SorunBildir } from './ui/screens/SorunBildir';
 import { OturumSonu } from './ui/screens/OturumSonu';
 import { Bahcem } from './ui/screens/Bahcem';
+import { koleksiyonToplamdan } from './progress/cikartma';
 import { OturumHatasi, OturumYukleniyor } from './ui/screens/OturumDurumlari';
 import { useAppStore } from './store/appStore';
 import { useDeviceProfile } from './design/useDeviceProfile';
@@ -298,7 +299,7 @@ export default function App() {
   // Bahçem
   if (ekran === 'bahcem') {
     return kabuk(
-      <Bahcem koleksiyon={{ toplam: bugunTamamlanan, sahneIndeksi: 0, sonKazancMs: null }} onEv={() => ekranGit('anaEkran')} />,
+      <Bahcem koleksiyon={koleksiyonToplamdan(bugunTamamlanan)} onEv={() => ekranGit('anaEkran')} />,
     );
   }
 
