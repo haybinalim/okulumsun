@@ -24,7 +24,7 @@ import { eveKarekodu, type EveKarekodu } from './kagit/eveKarekodu';
 import { eveLinkKoku } from '../../platform/kanonikKok';
 import { UCUNCU_TARAF_VARLIKLAR } from '../../content/ucuncuTarafVarliklar';
 import { BigButton } from '../primitives/BigButton';
-import { turEkraniAc } from './turEkraniDurumu';
+import { turEkraniAc, type TurEkrani } from './turEkraniDurumu';
 import { useTurKume } from './turKume';
 import { Baslik } from './turOrtak';
 import { ekranStili } from './turStil';
@@ -293,4 +293,10 @@ export function TurKaynaklar() {
       </div>
     </main>
   );
+}
+
+export default function TurEvEkrani({ ekran }: { ekran: Extract<TurEkrani, { ekran: 'eveGonder' | 'ev' | 'kaynaklar' }> }) {
+  if (ekran.ekran === 'eveGonder') return <TurEveGonder duzey={ekran.duzey} tohum={ekran.tohum} />;
+  if (ekran.ekran === 'ev') return <EvAcilisi kod={ekran.kod} />;
+  return <TurKaynaklar />;
 }

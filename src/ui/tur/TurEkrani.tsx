@@ -18,16 +18,14 @@ import { dersSecimineDon } from './dersKapisi';
 import { turEkraniAc, turEkraniKapat, type TurEkrani as TurEkraniDurumu } from './turEkraniDurumu';
 import { useHamleVerisi } from './useHamleVerisi';
 import { YazilisGlifi } from './YazilisGlifi';
-import { KagitMenusu, KagitOnizleme, KagitSecimi, SetKagitDugmeleri } from './TurKagitEkranlari';
+import type { SetDuzeyi } from '../../content/dersler/tur/turSet';
+import type { TurKagitIstegi } from './kagit/turKagidi';
 import { Baslik } from './turOrtak';
 import { ekranStili, SEKME_SAYISI } from './turStil';
-import { GorselKatalogu } from './TurGorselEkrani';
 import { TurEtkinlikEkrani } from './TurEtkinlikEkrani';
 import { EtkinlikSecimi } from './TurEtkinlikSecimi';
-import { IzlemeEkrani } from './IzlemeEkrani';
 import { GununAkisi, HarfDuzenleme, OgretmenGiris } from './TurOgretmen';
-import { SesPlani, SetAkisi, SetHazirla } from './TurPlanSet';
-import { EvAcilisi, TurEveGonder, TurKaynaklar } from './TurEv';
+import { SetAkisi, SetHazirla } from './TurPlanSet';
 import { evKipiMi } from './sinifAyariDepo';
 import { bugunkuSes, sikDugme } from './ogretmenOrtak';
 import { useTurKume } from './turKume';
@@ -83,6 +81,38 @@ function HissettirmeKabugu({ harf }: { harf?: string }) {
   );
 }
 
+/** İkincil ekranlar: girişte (`?ders=tur`) gerekmeyenler ayrı tembel parça (Türkçe temel JS bütçe payı). */
+const TurKagitEkranlari = lazy(() => import('./TurKagitEkranlari'));
+const TurEv = lazy(() => import('./TurEv'));
+const IzlemeEkrani = lazy(() => import('./IzlemeEkrani'));
+const TurGorselEkrani = lazy(() => import('./TurGorselEkrani'));
+const TurSesPlani = lazy(() => import('./TurSesPlani'));
+
+/**
+ * Set hazırla ekindeki kâğıt düğmeleri (Adım 81, E4): dikte sayfası ve bugünkü sesin harf kâğıdı, alt bilgisinde aynı
+ * setin eve bağlantısının karekodu ile. Kâğıt motorunu içe aktarmaz; kâğıt ekranı açılınca tembel iner.
+ */
+function SetKagitDugmeleri({ duzey, tohum }: { duzey: SetDuzeyi; tohum: number }) {
+  const ses = bugunkuSes(useTurKume());
+  const ac = (istek: TurKagitIstegi) =>
+    turEkraniAc({ ekran: 'kagit', istek, geri: { ekran: 'setHazirla' }, eve: { duzey, tohum } });
+  return (
+    <>
+      <BigButton label="Dikte kâğıdı, eve karekodlu" data-yetiskin="" style={sikDugme} onPress={() => ac({ tur: 'dikte' })}>
+        <span>Dikte kâğıdı</span>
+      </BigButton>
+      <BigButton
+        label={`${ses} harf kâğıdı, eve karekodlu`}
+        data-yetiskin=""
+        style={sikDugme}
+        onPress={() => ac({ tur: 'harf', bicim: 'kucuk', glif: ses })}
+      >
+        <span>{ses} harf kâğıdı</span>
+      </BigButton>
+    </>
+  );
+}
+
 export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; profil: DeviceProfile }) {
   // Eve link cihazı (veli/çocuk): ev açılışı köktür; set ekranlarının Geri ve Ana menüsü ona döner, öğretmen
   // ekranlarına ve uygulamanın ana ekranına yol yoktur. Ev açılışında gezinme düğmesi çizilmez.
@@ -129,7 +159,9 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
         ) : ekran.ekran === 'akis' ? (
           <GununAkisi />
         ) : ekran.ekran === 'sesPlani' ? (
-          <SesPlani />
+          <Suspense fallback={null}>
+            <TurSesPlani />
+          </Suspense>
         ) : ekran.ekran === 'setHazirla' ? (
           <SetHazirla
             ekAraclar={(duzey, tohum) => (
@@ -141,18 +173,20 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
               </>
             )}
           />
-        ) : ekran.ekran === 'eveGonder' ? (
-          <TurEveGonder duzey={ekran.duzey} tohum={ekran.tohum} />
-        ) : ekran.ekran === 'ev' ? (
-          <EvAcilisi kod={ekran.kod} />
-        ) : ekran.ekran === 'kaynaklar' ? (
-          <TurKaynaklar />
+        ) : ekran.ekran === 'eveGonder' || ekran.ekran === 'ev' || ekran.ekran === 'kaynaklar' ? (
+          <Suspense fallback={null}>
+            <TurEv ekran={ekran} />
+          </Suspense>
         ) : ekran.ekran === 'set' ? (
           <SetAkisi adimlar={ekran.adimlar} sira={ekran.sira} geri={ekran.geri} />
-        ) : ekran.ekran === 'kagitlar' ? (
-          <KagitMenusu />
+        ) : ekran.ekran === 'kagitlar' || ekran.ekran === 'kagit' ? (
+          <Suspense fallback={null}>
+            <TurKagitEkranlari ekran={ekran} />
+          </Suspense>
         ) : ekran.ekran === 'gorseller' ? (
-          <GorselKatalogu grup={ekran.grup} gri={ekran.gri} />
+          <Suspense fallback={null}>
+            <TurGorselEkrani grup={ekran.grup} gri={ekran.gri} />
+          </Suspense>
         ) : ekran.ekran === 'etkinlikler' ? (
           <EtkinlikSecimi />
         ) : ekran.ekran === 'etkinlik' ? (
@@ -163,8 +197,6 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
           <MetinKabugu />
         ) : ekran.ekran === 'hissettirme' ? (
           <HissettirmeKabugu harf={ekran.harf} />
-        ) : ekran.ekran === 'kagit' ? (
-          <KagitOnizleme istek={ekran.istek} eve={ekran.eve} />
         ) : (
           <VeriIle>
             {(glifler) =>
@@ -176,13 +208,17 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
                   geri={ekran.geri}
                 />
               ) : ekran.ekran === 'izleme' ? (
-                <IzlemeEkrani
-                  key={ekran.anahtar}
-                  glif={glifler.find((g) => glifAnahtari(g) === ekran.anahtar) ?? glifler[0]}
-                  profil={profil}
-                />
+                <Suspense fallback={null}>
+                  <IzlemeEkrani
+                    key={ekran.anahtar}
+                    glif={glifler.find((g) => glifAnahtari(g) === ekran.anahtar) ?? glifler[0]}
+                    profil={profil}
+                  />
+                </Suspense>
               ) : ekran.ekran === 'kagitSecimi' ? (
-                <KagitSecimi glifler={glifler} durum={ekran} />
+                <Suspense fallback={null}>
+                  <TurKagitEkranlari ekran={ekran} glifler={glifler} />
+                </Suspense>
               ) : (
                 <YazilisSecimi glifler={glifler} sekme={ekran.ekran === 'yazilisSecimi' ? (ekran.sekme ?? 0) : 0} />
               )

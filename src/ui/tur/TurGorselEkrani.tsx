@@ -104,3 +104,5 @@ export function GorselKatalogu({ grup, gri }: { grup: number; gri: boolean }) {
     </main>
   );
 }
+
+export default GorselKatalogu;
