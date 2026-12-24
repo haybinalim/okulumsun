@@ -7,7 +7,8 @@
 import { BigButton } from '../primitives/BigButton';
 import { matematikSec } from './dersKapisi';
 import { turEkraniAc } from './turEkraniDurumu';
-import { Baslik, ekranStili } from './turOrtak';
+import { Baslik } from './turOrtak';
+import { ekranStili } from './turStil';
 
 const kart = {
   width: 'var(--size-choice)',

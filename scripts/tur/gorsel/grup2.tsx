@@ -3,17 +3,7 @@
  * Sözcük ve taslak no: `work/okuma-yazma/sozcuk-listesi-taslak.md` (iki öğretmen teyidi bekliyor).
  * "elma" ve "kalem" matematik nesneleridir (`Sprite.tsx`); aynı çizim statik olarak yazılır.
  */
-import { renderToStaticMarkup } from 'react-dom/server';
-import { Sprite } from '../../../src/ui/svg/Sprite';
-import type { NesneSprite } from '../../../src/exercises/types';
-import { C, D, G, Isik, P, Yuz, Zemin, daire, ton, yuvarlakDikdortgen, type GorselTanimi, type ResimsizTanimi } from './ortak';
-
-/** Matematik nesnesinin çizimini (iç öğeleri) aynen alır; kimlikler üreticide yeniden adlandırılır. */
-function NesneSpritei({ ad }: { ad: NesneSprite }) {
-  const ham = renderToStaticMarkup(<Sprite name={ad} size={100} />);
-  const ic = ham.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-  return <g dangerouslySetInnerHTML={{ __html: ic }} />;
-}
+import { C, D, G, Isik, NesneSpritei, P, Yuz, Zemin, daire, ton, yuvarlakDikdortgen, type GorselTanimi, type ResimsizTanimi } from './ortak';
 
 /** Ağaç (orman): gövde + yuvarlak taç. */
 function Agac({ k, x, y, s }: { k: () => string; x: number; y: number; s: number }) {

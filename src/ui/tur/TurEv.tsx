@@ -26,7 +26,8 @@ import { UCUNCU_TARAF_VARLIKLAR } from '../../content/ucuncuTarafVarliklar';
 import { BigButton } from '../primitives/BigButton';
 import { turEkraniAc } from './turEkraniDurumu';
 import { useTurKume } from './turKume';
-import { Baslik, ekranStili } from './turOrtak';
+import { Baslik } from './turOrtak';
+import { ekranStili } from './turStil';
 import { sikDugme } from './ogretmenOrtak';
 
 let kartBellegi: Promise<VeliKarti> | null = null;

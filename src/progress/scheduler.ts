@@ -326,17 +326,21 @@ function agirlikliSec(adaylar: readonly Aday[], rng: Rng): Aday | null {
   return top3[0];
 }
 
-/** Soğuk başlangıç: mastered yoksa en yüksek strength'li düğüm. */
+/** Soğuk başlangıç: mastered yoksa en yüksek strength'li düğüm (Sert Kural 1 ve 4 korunur). */
 function sogukBaslangicAdayi(
   duzen: readonly SkillNode[],
   kayitlar: ReadonlyMap<SkillId, MasteryRecord>,
+  readingLevel: ReadingLevel,
+  simdiMs: number,
 ): SkillNode | null {
   let enIyi: SkillNode | null = null;
   let enYuksek = -1;
   for (const d of duzen) {
     if (d.durum !== 'hazir') continue;
     if (hazirSablonlar(d).length === 0) continue;
+    if (readingFit(d, readingLevel) === 0) continue;
     const k = kayitlar.get(d.id);
+    if (k && k.askidaBitis !== null && k.askidaBitis > simdiMs) continue;
     const s = k?.strength ?? 0;
     if (s > enYuksek) {
       enYuksek = s;
@@ -346,7 +350,12 @@ function sogukBaslangicAdayi(
   if (enIyi) return enIyi;
   // Hiç kayıt yoksa en düşük difficulty'li giriş noktası.
   const girislar = duzen
-    .filter((d) => d.durum === 'hazir' && d.isEntryPoint && hazirSablonlar(d).length > 0)
+    .filter((d) => {
+      if (d.durum !== 'hazir' || !d.isEntryPoint || hazirSablonlar(d).length === 0) return false;
+      if (readingFit(d, readingLevel) === 0) return false;
+      const k = kayitlar.get(d.id);
+      return !(k && k.askidaBitis !== null && k.askidaBitis > simdiMs);
+    })
     .sort((a, b) => a.difficulty - b.difficulty);
   return girislar[0] ?? null;
 }
@@ -386,8 +395,8 @@ export function oturumPlanla(girdi: PlanlayiciGirdi): readonly SecilenSoru[] {
         { kova: 'kapanis', adet: 1 },
       ];
 
-  // Yeni düğüm sayacı (kural: oturum başına en fazla 2).
-  let yeniDugumSayaci = 0;
+  // Oturumda seçilen farklı yeni düğümler (kural: oturum başına en fazla 2).
+  const secilenYeniDugumler = new Set<SkillId>();
 
   for (const { kova, adet } of plan) {
     for (let i = 0; i < adet; i++) {
@@ -399,27 +408,33 @@ export function oturumPlanla(girdi: PlanlayiciGirdi): readonly SecilenSoru[] {
           const aday = secVeEkle('warmup', girdi, rng, sonuc);
           if (aday) {
             sonuc.push(aday);
-            if (kovaSec('new', 'ready', girdi.kayitlar.get(aday.skillId), girdi)) yeniDugumSayaci++;
+            if (!girdi.kayitlar.has(aday.skillId)) secilenYeniDugumler.add(aday.skillId);
           }
           continue;
         }
       }
 
-      // Yeni kova tavanı.
-      if (kova === 'new' && yeniDugumSayaci >= OTURUM_BASI_YENI_DUGUM) continue;
+      const izinliYeni =
+        kova === 'new' && secilenYeniDugumler.size >= OTURUM_BASI_YENI_DUGUM
+          ? secilenYeniDugumler
+          : undefined;
 
-      const aday = secVeEkle(kova, girdi, rng, sonuc);
+      const aday = secVeEkle(kova, girdi, rng, sonuc, izinliYeni);
       if (aday) {
         sonuc.push(aday);
-        if (kova === 'new') yeniDugumSayaci++;
+        if (kova === 'new') secilenYeniDugumler.add(aday.skillId);
       } else {
         // Devir: boş kova → sırayla frontier → new → warmup.
         for (const devirKova of ['frontier', 'new', 'warmup'] as const) {
           if (devirKova === kova) continue;
-          const devirAday = secVeEkle(devirKova, girdi, rng, sonuc);
+          const devirIzinli =
+            devirKova === 'new' && secilenYeniDugumler.size >= OTURUM_BASI_YENI_DUGUM
+              ? secilenYeniDugumler
+              : undefined;
+          const devirAday = secVeEkle(devirKova, girdi, rng, sonuc, devirIzinli);
           if (devirAday) {
             sonuc.push(devirAday);
-            if (devirKova === 'new') yeniDugumSayaci++;
+            if (devirKova === 'new') secilenYeniDugumler.add(devirAday.skillId);
             break;
           }
         }
@@ -435,16 +450,27 @@ export function oturumPlanla(girdi: PlanlayiciGirdi): readonly SecilenSoru[] {
     if (sonDugum) {
       const sonDurum = sonKayit ? durumHesapla(sonDugum, girdi.kayitlar, girdi.simdiMs) : 'ready';
       if (sonDurum !== 'mastered') {
-        // Kapanışı mastered ile değiştir.
-        const kapanisAdaylari = kovaAdaylari('kapanis', girdi, false);
-        if (kapanisAdaylari.length > 0) {
-          const secilen = agirlikliSec(kapanisAdaylari, rng);
+        const guncelGirdi: PlanlayiciGirdi = {
+          ...girdi,
+          oturumGecmisi: [...girdi.oturumGecmisi, ...sonuc.slice(0, -1)],
+        };
+        // Kapanışı mastered ile değiştir; novelty yüzünden boşsa mastered adayını koru (5 > 2).
+        const kapanisAdaylari = kovaAdaylari('kapanis', guncelGirdi, false);
+        const yedekKapanis =
+          kapanisAdaylari.length > 0 ? kapanisAdaylari : kovaAdaylari('kapanis', girdi, false);
+        if (yedekKapanis.length > 0) {
+          const secilen = agirlikliSec(yedekKapanis, rng);
           if (secilen) {
             sonuc[sonuc.length - 1] = soruOlustur(secilen, 'kapanis', girdi, sonuc.length);
           }
         } else {
           // Soğuk başlangıç: mastered yoksa en yüksek strength.
-          const soguk = sogukBaslangicAdayi(girdi.duzen, girdi.kayitlar);
+          const soguk = sogukBaslangicAdayi(
+            girdi.duzen,
+            girdi.kayitlar,
+            girdi.readingLevel,
+            girdi.simdiMs,
+          );
           if (soguk) {
             sonuc[sonuc.length - 1] = soruOlustur(
               { dugum: soguk, kayit: girdi.kayitlar.get(soguk.id), puan: 0 },
@@ -467,32 +493,44 @@ function secVeEkle(
   girdi: PlanlayiciGirdi,
   rng: Rng,
   gecmis: readonly SecilenSoru[],
+  izinliYeniDugumler?: ReadonlySet<SkillId>,
 ): SecilenSoru | null {
-  // warmup/kapanis için soğuk başlangış desteği.
+  const guncelGirdi: PlanlayiciGirdi =
+    gecmis.length === 0 ? girdi : { ...girdi, oturumGecmisi: [...girdi.oturumGecmisi, ...gecmis] };
+
+  // warmup/kapanis için soğuk başlangıç desteği.
   if (kova === 'warmup' || kova === 'kapanis') {
-    const adaylar = kovaAdaylari(kova, girdi, false);
+    const adaylar = kovaAdaylari(kova, guncelGirdi, false);
     if (adaylar.length > 0) {
       const secilen = agirlikliSec(adaylar, rng);
-      if (secilen) return soruOlustur(secilen, kova, girdi, gecmis.length);
+      if (secilen) return soruOlustur(secilen, kova, guncelGirdi, gecmis.length);
     }
     // Soğuk başlangıç: mastered yoksa en yüksek strength.
-    const soguk = sogukBaslangicAdayi(girdi.duzen, girdi.kayitlar);
+    const soguk = sogukBaslangicAdayi(
+      girdi.duzen,
+      girdi.kayitlar,
+      girdi.readingLevel,
+      girdi.simdiMs,
+    );
     if (soguk) {
       return soruOlustur(
         { dugum: soguk, kayit: girdi.kayitlar.get(soguk.id), puan: 0 },
         kova,
-        girdi,
+        guncelGirdi,
         gecmis.length,
       );
     }
     return null;
   }
 
-  const adaylar = kovaAdaylari(kova, girdi, false);
+  let adaylar = kovaAdaylari(kova, guncelGirdi, false);
+  if (kova === 'new' && izinliYeniDugumler) {
+    adaylar = adaylar.filter((a) => izinliYeniDugumler.has(a.dugum.id));
+  }
   if (adaylar.length === 0) return null;
   const secilen = agirlikliSec(adaylar, rng);
   if (!secilen) return null;
-  return soruOlustur(secilen, kova, girdi, gecmis.length);
+  return soruOlustur(secilen, kova, guncelGirdi, gecmis.length);
 }
 
 /** Adaydan SecilenSoru oluşturur. */

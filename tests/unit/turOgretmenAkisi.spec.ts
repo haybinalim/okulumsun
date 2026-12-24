@@ -18,12 +18,12 @@ import { dersKapisiOku, dersKapisiSifirla, dersSecimiGorunsun, dersSecimineDon, 
 
 /** Okuma Yazma Adım 71 — günün akışı sırası ve K-7 sınıf ayarı (tek anahtar, öğrenci verisi değil; ADR-0002 Ek 1). */
 describe('günün akışı (§2.4.11 madde 3)', () => {
-  it('programdaki sıra 8 basamak; M-2 Dalga C, örnekleme yalnız öğretmen', () => {
+  it('programdaki sıra 8 basamak; M-2 ses hissettirme, örnekleme yalnız öğretmen', () => {
     expect(PROGRAM_SIRASI).toBe('12345678');
-    expect(AKIS_BASAMAKLARI[0].hedef.tur).toBe('dalgaC');
+    expect(AKIS_BASAMAKLARI[0].hedef.tur).toBe('hissettirme');
     expect(AKIS_BASAMAKLARI[2].hedef.tur).toBe('ogretmen');
     expect(AKIS_BASAMAKLARI.map((b) => b.hedef.tur)).toEqual([
-      'dalgaC', 'etkinlik', 'ogretmen', 'yazilis', 'kagit', 'etkinlik', 'etkinlik', 'kagit',
+      'hissettirme', 'etkinlik', 'ogretmen', 'yazilis', 'kagit', 'etkinlik', 'etkinlik', 'kagit',
     ]); // prettier-ignore
   });
   it('Adım 79: yeni etkinlikler günün akışından açılır (sesin yeri, eşleştirme, parçalardan kur, harf avı, hece say, hatalı sözcük)', () => {

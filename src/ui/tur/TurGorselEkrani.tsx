@@ -12,7 +12,8 @@ import { TUR_VERI_KOKU } from '../../content/dersler/tur/veriYukleyici';
 import { grupGorselleriniYukle, type GorselOgesi } from './turGorselVerisi';
 import { BigButton } from '../primitives/BigButton';
 import { turEkraniAc } from './turEkraniDurumu';
-import { Baslik, ekranStili } from './turOrtak';
+import { Baslik } from './turOrtak';
+import { ekranStili } from './turStil';
 
 type Durum =
   | { readonly durum: 'yukleniyor' }

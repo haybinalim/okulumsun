@@ -17,7 +17,8 @@ import { eveLinkKoku } from '../../platform/kanonikKok';
 import { turEkraniAc, type TurEkrani } from './turEkraniDurumu';
 import { turEveLink } from './turEveLink';
 import { useTurKume } from './turKume';
-import { Baslik, ekranStili, SEKME_SAYISI } from './turOrtak';
+import { Baslik } from './turOrtak';
+import { ekranStili, SEKME_SAYISI } from './turStil';
 import { YazilisGlifi } from './YazilisGlifi';
 
 const satirStili = {
@@ -59,7 +60,7 @@ function destekGlifi(anahtar: string): DestekGlifi {
   return { bicim, glif };
 }
 
-export function destekIstegi(secim: readonly string[]): TurKagitIstegi {
+function destekIstegi(secim: readonly string[]): TurKagitIstegi {
   return { tur: 'destek', glifler: secim.map(destekGlifi) };
 }
 

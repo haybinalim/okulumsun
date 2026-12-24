@@ -16,6 +16,7 @@ import {
   yeniKoleksiyon,
   cikartmaKazan,
   kalanCikartma,
+  koleksiyonToplamdan,
   mevcutSahneAdi,
   YENI_SAHNE_ESIGI,
   SAHNE_SAYISI,
@@ -179,5 +180,33 @@ describe('Çıkartma ve bahçe mantığı', () => {
 
     k = cikartmaKazan(k, 67890).koleksiyon;
     expect(k.sonKazancMs).toBe(67890);
+  });
+
+  // ----------------------------------------------------- modüler döngü sonrası kalan ve toplamdan türetme
+
+  it('modüler döngü sonrası (90, 95, 119, 120) kalan çıkartma doğru hesaplanır', () => {
+    let k = yeniKoleksiyon();
+    for (let i = 0; i < 90; i++) k = cikartmaKazan(k, i * 1000).koleksiyon;
+    expect(k.sahneIndeksi).toBe(0);
+    expect(kalanCikartma(k)).toBe(30);
+
+    for (let i = 90; i < 95; i++) k = cikartmaKazan(k, i * 1000).koleksiyon;
+    expect(kalanCikartma(k)).toBe(25);
+
+    for (let i = 95; i < 119; i++) k = cikartmaKazan(k, i * 1000).koleksiyon;
+    expect(kalanCikartma(k)).toBe(1);
+
+    k = cikartmaKazan(k, 119 * 1000).koleksiyon;
+    expect(k.sahneIndeksi).toBe(1);
+    expect(kalanCikartma(k)).toBe(30);
+  });
+
+  it('koleksiyonToplamdan sahne indeksini modüler türetir ve negatifleri 0 yapar', () => {
+    expect(koleksiyonToplamdan(0)).toEqual({ toplam: 0, sahneIndeksi: 0, sonKazancMs: null });
+    expect(koleksiyonToplamdan(29)).toEqual({ toplam: 29, sahneIndeksi: 0, sonKazancMs: null });
+    expect(koleksiyonToplamdan(30)).toEqual({ toplam: 30, sahneIndeksi: 1, sonKazancMs: null });
+    expect(koleksiyonToplamdan(60)).toEqual({ toplam: 60, sahneIndeksi: 2, sonKazancMs: null });
+    expect(koleksiyonToplamdan(90)).toEqual({ toplam: 90, sahneIndeksi: 0, sonKazancMs: null });
+    expect(koleksiyonToplamdan(-5)).toEqual({ toplam: 0, sahneIndeksi: 0, sonKazancMs: null });
   });
 });
