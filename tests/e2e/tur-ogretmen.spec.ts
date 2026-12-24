@@ -116,7 +116,12 @@ test('günün akışı: sıra değişir ve sınıf ayarında kalır; basamaklar 
     const liste = page.getByRole('list', { name: 'Basamaklar' });
     await expect(liste).toHaveAttribute('data-akis-sirasi', '12345678');
     await geometriTemiz(page, `${g.ad} günün akışı`);
-    await expect(page.locator('[data-basamak="1"] [data-dalga-c]')).toBeVisible();
+    await expect(page.locator('[data-basamak="1"] [data-dalga-c]')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Ses hissettirme: Tekerleme (l)', exact: true }).click();
+    await expect(page.locator('[data-ses-hissettirme="l"]')).toBeVisible();
+    await page.waitForTimeout(400);
+    await page.getByRole('button', { name: 'Geri' }).click();
+    await expect(page.locator('[data-tur-ekrani="akis"]')).toBeVisible();
     await page.getByRole('button', { name: 'Ses hissettirme: aşağı taşı' }).click();
     await expect(liste).toHaveAttribute('data-akis-sirasi', '21345678');
     expect(JSON.parse((await anahtarlar(page)).sinif ?? '{}')).toMatchObject({ v: 1, akis: '21345678' });

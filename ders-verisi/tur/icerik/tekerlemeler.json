@@ -1,0 +1,357 @@
+{
+  "programSurumu": "tymm-turkce-2026-09-02",
+  "teyit": {
+    "durum": "bekliyor",
+    "kaynak": "taslak — iki öğretmen teyidi bekliyor"
+  },
+  "tekerlemeler": [
+    {
+      "id": "tek-g1-a",
+      "harf": "a",
+      "grup": 1,
+      "satirlar": [
+        "Al at araba yanında,",
+        "Arı açık camda kaldı,",
+        "Ayna altında parladı."
+      ],
+      "ornekSozcukler": ["at", "araba", "arı", "ayna"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g1-n",
+      "harf": "n",
+      "grup": 1,
+      "satirlar": [
+        "Nine nane toplar,",
+        "Nar dalında sallanır,",
+        "Nehir yanından akar."
+      ],
+      "ornekSozcukler": ["nine", "nane", "nar", "nehir"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g1-e",
+      "harf": "e",
+      "grup": 1,
+      "satirlar": [
+        "Elma elde ne güzel,",
+        "Ekmek taze, ev neşeli,",
+        "Etek esintide uçar."
+      ],
+      "ornekSozcukler": ["elma", "ekmek", "ev", "etek"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g1-t",
+      "harf": "t",
+      "grup": 1,
+      "satirlar": [
+        "Top tıkır tıkır gider,",
+        "Tavuk taş yanında gezer,",
+        "Tencere tıkırdayıp öter."
+      ],
+      "ornekSozcukler": ["top", "tavuk", "taş", "tencere"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g1-i",
+      "harf": "i",
+      "grup": 1,
+      "satirlar": [
+        "İnek iki incir yedi,",
+        "İplik ince ince büküldü,",
+        "İğne ile iş bitti."
+      ],
+      "ornekSozcukler": ["inek", "incir", "iplik", "iğne"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g1-l",
+      "harf": "l",
+      "grup": 1,
+      "satirlar": [
+        "Lale limon yanında,",
+        "Leylek limanda kondu,",
+        "Lamba ışıkla doldu."
+      ],
+      "ornekSozcukler": ["lale", "limon", "leylek", "lamba"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g2-o",
+      "harf": "o",
+      "grup": 2,
+      "satirlar": [
+        "Okul yolu oyun dolu,",
+        "Odun ocağa kondu,",
+        "Olta ile ot toplandı."
+      ],
+      "ornekSozcukler": ["okul", "oyun", "odun", "olta"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g2-k",
+      "harf": "k",
+      "grup": 2,
+      "satirlar": [
+        "Kedi kapıda kıvrıldı,",
+        "Kalem ve kutu kaldı,",
+        "Kek kokusu yayıldı."
+      ],
+      "ornekSozcukler": ["kedi", "kalem", "kutu", "kek"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g2-u",
+      "harf": "u",
+      "grup": 2,
+      "satirlar": [
+        "Uçak buluta uzandı,",
+        "Un ile kurabiye pişti,",
+        "Uykulu kuzu uyandı."
+      ],
+      "ornekSozcukler": ["uçak", "un", "kurabiye", "kuzu"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g2-r",
+      "harf": "r",
+      "grup": 2,
+      "satirlar": [
+        "Rüzgar ormanda eser,",
+        "Renkli radyo çalar,",
+        "Resim defteri parlar."
+      ],
+      "ornekSozcukler": ["rüzgar", "renkli", "radyo", "resim"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g2-ii",
+      "harf": "ı",
+      "grup": 2,
+      "satirlar": [
+        "Irmak kıyı boyunca ışıldar,",
+        "Işık ılık ılık yayılır,",
+        "Isırgan kırda salınır."
+      ],
+      "ornekSozcukler": ["ırmak", "kıyı", "ışık", "ılık"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g2-m",
+      "harf": "m",
+      "grup": 2,
+      "satirlar": [
+        "Masa üstünde muz var,",
+        "Mavi mum masal anlatır,",
+        "Maymun merakla bakar."
+      ],
+      "ornekSozcukler": ["masa", "muz", "mum", "maymun"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g3-uu",
+      "harf": "ü",
+      "grup": 3,
+      "satirlar": [
+        "Üzüm sepeti üzüm dolu,",
+        "Ütü üstünde tül durur,",
+        "Üç ördek suya yürür."
+      ],
+      "ornekSozcukler": ["üzüm", "ütü", "tül", "üç"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g3-s",
+      "harf": "s",
+      "grup": 3,
+      "satirlar": [
+        "Saat sesi tık tık,",
+        "Simit sıcak, süt ılık,",
+        "Su ile saksı sulanır."
+      ],
+      "ornekSozcukler": ["saat", "simit", "süt", "saksı"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g3-oo",
+      "harf": "ö",
+      "grup": 3,
+      "satirlar": [
+        "Ördek gölde yüzer,",
+        "Önlük örtü yanında,",
+        "Öküz özenle yürür."
+      ],
+      "ornekSozcukler": ["ördek", "önlük", "örtü", "öküz"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g3-y",
+      "harf": "y",
+      "grup": 3,
+      "satirlar": [
+        "Yıldız yayla üstünde parlar,",
+        "Yılan yavaş yavaş kayar,",
+        "Yatak yanında yün durur."
+      ],
+      "ornekSozcukler": ["yıldız", "yayla", "yatak", "yün"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g3-d",
+      "harf": "d",
+      "grup": 3,
+      "satirlar": [
+        "Dede dere kıyısında durdu,",
+        "Domates dalında büyüdü,",
+        "Düdük sesi duyuldu."
+      ],
+      "ornekSozcukler": ["dede", "dere", "domates", "düdük"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g3-z",
+      "harf": "z",
+      "grup": 3,
+      "satirlar": [
+        "Zil çaldı, zar yuvarlandı,",
+        "Zeytin dalı sallandı,",
+        "Zürafa zıplayıp uzandı."
+      ],
+      "ornekSozcukler": ["zil", "zar", "zeytin", "zürafa"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g4-cc",
+      "harf": "ç",
+      "grup": 4,
+      "satirlar": [
+        "Çiçek bahçede açtı,",
+        "Çilek çanta içine kaçtı,",
+        "Çay buharı uçtu."
+      ],
+      "ornekSozcukler": ["çiçek", "çilek", "çanta", "çay"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g4-b",
+      "harf": "b",
+      "grup": 4,
+      "satirlar": [
+        "Balon buluta doğru uçtu,",
+        "Balık berrak suda yüzdü,",
+        "Bebek biberon ile güldü."
+      ],
+      "ornekSozcukler": ["balon", "balık", "bebek", "biberon"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g4-g",
+      "harf": "g",
+      "grup": 4,
+      "satirlar": [
+        "Gemi mavi göl üstünde,",
+        "Güneş gökyüzünde güldü,",
+        "Gül kokusu geldi."
+      ],
+      "ornekSozcukler": ["gemi", "göl", "güneş", "gül"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g4-c",
+      "harf": "c",
+      "grup": 4,
+      "satirlar": [
+        "Civciv cam önünde öter,",
+        "Ceviz cep içinde durur,",
+        "Ceket cıvıl cıvıl parlar."
+      ],
+      "ornekSozcukler": ["civciv", "cam", "ceviz", "ceket"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g4-ss",
+      "harf": "ş",
+      "grup": 4,
+      "satirlar": [
+        "Şapka şemsiye yanında,",
+        "Şişe ışıkta parlar,",
+        "Şeker şen şakrak dağılır."
+      ],
+      "ornekSozcukler": ["şapka", "şemsiye", "şişe", "şeker"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g5-p",
+      "harf": "p",
+      "grup": 5,
+      "satirlar": [
+        "Pasta park yanında pişti,",
+        "Patates peynir tabakta,",
+        "Pijama pırıl pırıl oldu."
+      ],
+      "ornekSozcukler": ["pasta", "park", "patates", "peynir"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g5-h",
+      "harf": "h",
+      "grup": 5,
+      "satirlar": [
+        "Horoz havuz başında öttü,",
+        "Havuç halı üstünde durdu,",
+        "Hava hafif hafif esti."
+      ],
+      "ornekSozcukler": ["horoz", "havuz", "havuç", "halı"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g5-v",
+      "harf": "v",
+      "grup": 5,
+      "satirlar": [
+        "Vapur mavi suda ilerler,",
+        "Vazo ve valiz hazır,",
+        "Vişne dalında sallanır."
+      ],
+      "ornekSozcukler": ["vapur", "vazo", "valiz", "vişne"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g5-gg",
+      "harf": "ğ",
+      "grup": 5,
+      "satirlar": [
+        "Yağmur dağ üstüne yağar,",
+        "Ağaç bağ içinde büyür,",
+        "Doğa sağlıkla uyanır."
+      ],
+      "ornekSozcukler": ["yağmur", "dağ", "ağaç", "bağ"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g5-f",
+      "harf": "f",
+      "grup": 5,
+      "satirlar": [
+        "Fil fener ışığında yürür,",
+        "Fare fındık kemirir,",
+        "Fincan fırça yanında durur."
+      ],
+      "ornekSozcukler": ["fil", "fener", "fare", "fındık"],
+      "teyit": "bekliyor"
+    },
+    {
+      "id": "tek-g5-j",
+      "harf": "j",
+      "grup": 5,
+      "satirlar": [
+        "Jet baraj üstünden uçar,",
+        "Jöle ve pijama hazır,",
+        "Jip garaj önünde durur."
+      ],
+      "ornekSozcukler": ["jet", "baraj", "jöle", "garaj"],
+      "teyit": "bekliyor"
+    }
+  ]
+}
