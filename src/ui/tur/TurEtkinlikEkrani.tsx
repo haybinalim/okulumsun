@@ -48,7 +48,7 @@ import { useTurHavuzu } from './useTurHavuzu';
 import { turKlipleriniIste, turSesiniDurdur } from './turSes';
 import { E2E_KANCASI_ACIK } from '../../dev/e2eKanca';
 import { kartDuzeni, type KartDuzeni } from './etkinlikDuzeni';
-import { ekranStili } from './turOrtak';
+import { ekranStili } from './turStil';
 import { TUR_VERI_KOKU } from '../../content/dersler/tur/veriYukleyici';
 import { useHamleVerisi } from './useHamleVerisi';
 import { useCumleVerisi } from './useCumleVerisi';
@@ -419,7 +419,7 @@ function EtkinlikGovdesi({ soru, onSonraki }: { soru: TurSoru; onSonraki: () => 
 
 /** Alt bölüm ölçülür; kart boyu ve satır sayısı `kartDuzeni` ile (ilk ölçüme dek kartlar gizli). */
 /** Kart en/boy oranı: hece 1,6; sözcük en uzun sözcüğe göre; öteki kartlar kare. */
-export function kartEnBoy(kartlar: readonly TurKart[]): number {
+function kartEnBoy(kartlar: readonly TurKart[]): number {
   if (kartlar.some((k) => k.tur === 'hece' || k.tur === 'konum')) return 1.6;
   // Cümle kartı (T-12): en uzun cümleye göre geniş, tek satır (sözcük bölünmez, D-22). Yazı boyu kartın 0,4'ü; TemelYazi'de
   // harf başına ≈ 0,18 kart boyu → 0,2 + kenar payı 0,5 (3 kart 15 karaktere dek 1080×810 tahtada iki sütun sığar).
