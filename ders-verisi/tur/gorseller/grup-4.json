@@ -1,0 +1,401 @@
+{
+  "surum": 1,
+  "programSurumu": "tymm-turkce-2026-09-02",
+  "grup": 4,
+  "kaynak": "Özgün çizim: scripts/tur/gorsel-uret.tsx (kodla yazılmış SVG; üçüncü taraf/YZ/emoji yok, KG-104). Sözcükler: Okuma Yazma sözcük listesi taslağı (iki öğretmen teyidi bekliyor).",
+  "resimliSozcukler": [
+    "araba",
+    "balon",
+    "balık",
+    "çiçek",
+    "kuş",
+    "kelebek",
+    "çay",
+    "çorba",
+    "baba",
+    "göz",
+    "güneş",
+    "gemi",
+    "bardak",
+    "çanta",
+    "çizme",
+    "çekiç",
+    "çilek",
+    "şemsiye",
+    "şişe",
+    "bebek",
+    "biber",
+    "kabak",
+    "ceket",
+    "gül",
+    "böcek",
+    "kaşık",
+    "salyangoz",
+    "örümcek",
+    "cam",
+    "gözlük"
+  ],
+  "gorseller": [
+    {
+      "id": "araba",
+      "dosya": "gorseller/araba.svg",
+      "sozcuk": "araba",
+      "taslakNo": 156,
+      "aciklama": "yandan görünen araba (matematik nesnesiyle aynı çizim)",
+      "risk": "dusuk",
+      "bayt": 2272,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "balon",
+      "dosya": "gorseller/balon.svg",
+      "sozcuk": "balon",
+      "taslakNo": 157,
+      "aciklama": "ipli pembe balon (matematik nesnesiyle aynı çizim)",
+      "risk": "dusuk",
+      "bayt": 1144,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "balik",
+      "dosya": "gorseller/balik.svg",
+      "sozcuk": "balık",
+      "taslakNo": 158,
+      "aciklama": "kuyruklu ve yüzgeçli turuncu balık",
+      "risk": "dusuk",
+      "bayt": 1492,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "cicek",
+      "dosya": "gorseller/cicek.svg",
+      "sozcuk": "çiçek",
+      "taslakNo": 159,
+      "aciklama": "saplı ve yapraklı çiçek (matematik nesnesiyle aynı çizim)",
+      "risk": "dusuk",
+      "bayt": 5001,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kus",
+      "dosya": "gorseller/kus.svg",
+      "sozcuk": "kuş",
+      "taslakNo": 160,
+      "aciklama": "kanatlı ve turuncu gagalı mavi kuş",
+      "risk": "dusuk",
+      "bayt": 1518,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kelebek",
+      "dosya": "gorseller/kelebek.svg",
+      "sozcuk": "kelebek",
+      "taslakNo": 161,
+      "aciklama": "benekli mor kanatlı kelebek",
+      "risk": "dusuk",
+      "bayt": 3203,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "cay",
+      "dosya": "gorseller/cay.svg",
+      "sozcuk": "çay",
+      "taslakNo": 162,
+      "aciklama": "ince belli çay bardağı, tabağı ve buharı",
+      "risk": "dusuk",
+      "bayt": 2030,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "corba",
+      "dosya": "gorseller/corba.svg",
+      "sozcuk": "çorba",
+      "taslakNo": 163,
+      "aciklama": "dumanı tüten sıcak çorba kâsesi ve kaşık",
+      "risk": "dusuk",
+      "bayt": 1992,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "baba",
+      "dosya": "gorseller/baba.svg",
+      "sozcuk": "baba",
+      "taslakNo": 164,
+      "aciklama": "kısa saçlı, bıyıklı ve güler yüzlü yetişkin erkek büstü",
+      "risk": "orta",
+      "bayt": 2168,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "goz",
+      "dosya": "gorseller/goz.svg",
+      "sozcuk": "göz",
+      "taslakNo": 165,
+      "aciklama": "kirpikli ve renkli irisli büyük göz",
+      "risk": "dusuk",
+      "bayt": 1383,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "gunes",
+      "dosya": "gorseller/gunes.svg",
+      "sozcuk": "güneş",
+      "taslakNo": 166,
+      "aciklama": "ışınlı parlak sarı güneş",
+      "risk": "dusuk",
+      "bayt": 1193,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "gemi",
+      "dosya": "gorseller/gemi.svg",
+      "sozcuk": "gemi",
+      "taslakNo": 167,
+      "aciklama": "dalgalar üstünde bacalı yolcu gemisi",
+      "risk": "dusuk",
+      "bayt": 1851,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "bardak",
+      "dosya": "gorseller/bardak.svg",
+      "sozcuk": "bardak",
+      "taslakNo": 168,
+      "aciklama": "boş şeffaf cam bardak",
+      "risk": "dusuk",
+      "bayt": 973,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "canta",
+      "dosya": "gorseller/canta.svg",
+      "sozcuk": "çanta",
+      "taslakNo": 169,
+      "aciklama": "saplı ve ön cepli okul sırt çantası",
+      "risk": "dusuk",
+      "bayt": 3081,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "cizme",
+      "dosya": "gorseller/cizme.svg",
+      "sozcuk": "çizme",
+      "taslakNo": 170,
+      "aciklama": "yüksek konçlu sarı yağmur çizmesi",
+      "risk": "dusuk",
+      "bayt": 1012,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "cekic",
+      "dosya": "gorseller/cekic.svg",
+      "sozcuk": "çekiç",
+      "taslakNo": 171,
+      "aciklama": "ahşap saplı metal başlı çekiç",
+      "risk": "dusuk",
+      "bayt": 1348,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "cilek",
+      "dosya": "gorseller/cilek.svg",
+      "sozcuk": "çilek",
+      "taslakNo": 172,
+      "aciklama": "çekirdekli kırmızı çilek ve yeşil yaprakları",
+      "risk": "dusuk",
+      "bayt": 1639,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "semsiye",
+      "dosya": "gorseller/semsiye.svg",
+      "sozcuk": "şemsiye",
+      "taslakNo": 173,
+      "aciklama": "açık kubbeli ve kıvrık saplı şemsiye",
+      "risk": "dusuk",
+      "bayt": 1248,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "sise",
+      "dosya": "gorseller/sise.svg",
+      "sozcuk": "şişe",
+      "taslakNo": 174,
+      "aciklama": "kapaklı cam su şişesi",
+      "risk": "dusuk",
+      "bayt": 1540,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "bebek",
+      "dosya": "gorseller/bebek.svg",
+      "sozcuk": "bebek",
+      "taslakNo": 175,
+      "aciklama": "kundaklı güler yüzlü bebek",
+      "risk": "dusuk",
+      "bayt": 1788,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "biber",
+      "dosya": "gorseller/biber.svg",
+      "sozcuk": "biber",
+      "taslakNo": 176,
+      "aciklama": "saplı yeşil biber",
+      "risk": "dusuk",
+      "bayt": 1307,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kabak",
+      "dosya": "gorseller/kabak.svg",
+      "sozcuk": "kabak",
+      "taslakNo": 177,
+      "aciklama": "dilimli turuncu bal kabağı",
+      "risk": "dusuk",
+      "bayt": 1575,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "ceket",
+      "dosya": "gorseller/ceket.svg",
+      "sozcuk": "ceket",
+      "taslakNo": 178,
+      "aciklama": "yakalı, düğmeli ve cepli uzun kollu ceket",
+      "risk": "dusuk",
+      "bayt": 1615,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "gul",
+      "dosya": "gorseller/gul.svg",
+      "sozcuk": "gül",
+      "taslakNo": 179,
+      "aciklama": "yapraklı sap üzerinde katmerli kırmızı gül",
+      "risk": "dusuk",
+      "bayt": 1978,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "bocek",
+      "dosya": "gorseller/bocek.svg",
+      "sozcuk": "böcek",
+      "taslakNo": 180,
+      "aciklama": "benekli kırmızı uğur böceği",
+      "risk": "dusuk",
+      "bayt": 1887,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kasik",
+      "dosya": "gorseller/kasik.svg",
+      "sozcuk": "kaşık",
+      "taslakNo": 181,
+      "aciklama": "eğimli metal yemek kaşığı",
+      "risk": "dusuk",
+      "bayt": 1474,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "salyangoz",
+      "dosya": "gorseller/salyangoz.svg",
+      "sozcuk": "salyangoz",
+      "taslakNo": 182,
+      "aciklama": "sarmal kabuklu sevimli salyangoz",
+      "risk": "dusuk",
+      "bayt": 1757,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "orumcek",
+      "dosya": "gorseller/orumcek.svg",
+      "sozcuk": "örümcek",
+      "taslakNo": 183,
+      "aciklama": "sekiz bacaklı sevimli örümcek",
+      "risk": "dusuk",
+      "bayt": 1186,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "cam",
+      "dosya": "gorseller/cam.svg",
+      "sozcuk": "cam",
+      "taslakNo": 184,
+      "aciklama": "dört bölmeli çerçeveli pencere camı",
+      "risk": "orta",
+      "bayt": 1273,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "gozluk",
+      "dosya": "gorseller/gozluk.svg",
+      "sozcuk": "gözlük",
+      "taslakNo": 185,
+      "aciklama": "iki yuvarlak camlı gözlük",
+      "risk": "dusuk",
+      "bayt": 1468,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    }
+  ],
+  "resimsiz": []
+}

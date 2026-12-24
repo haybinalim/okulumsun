@@ -1,0 +1,401 @@
+{
+  "surum": 1,
+  "programSurumu": "tymm-turkce-2026-09-02",
+  "grup": 3,
+  "kaynak": "Özgün çizim: scripts/tur/gorsel-uret.tsx (kodla yazılmış SVG; üçüncü taraf/YZ/emoji yok, KG-104). Sözcükler: Okuma Yazma sözcük listesi taslağı (iki öğretmen teyidi bekliyor).",
+  "resimliSozcukler": [
+    "üzüm",
+    "süt",
+    "kedi",
+    "dede",
+    "saat",
+    "su",
+    "yün",
+    "ördek",
+    "yıldız",
+    "zil",
+    "düdük",
+    "dondurma",
+    "domates",
+    "mısır",
+    "zeytin",
+    "yüzük",
+    "masa",
+    "sandalye",
+    "kuzu",
+    "yatak",
+    "saksı",
+    "kaz",
+    "ay",
+    "tuzluk",
+    "yılan",
+    "köy",
+    "simit",
+    "tüy",
+    "önlük",
+    "zar"
+  ],
+  "gorseller": [
+    {
+      "id": "uzum",
+      "dosya": "gorseller/uzum.svg",
+      "sozcuk": "üzüm",
+      "taslakNo": 126,
+      "aciklama": "yapraklı mor salkım üzüm",
+      "risk": "dusuk",
+      "bayt": 4120,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "sut",
+      "dosya": "gorseller/sut.svg",
+      "sozcuk": "süt",
+      "taslakNo": 127,
+      "aciklama": "cam süt şişesi ve süt dolu bardak",
+      "risk": "dusuk",
+      "bayt": 2039,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kedi",
+      "dosya": "gorseller/kedi.svg",
+      "sozcuk": "kedi",
+      "taslakNo": 128,
+      "aciklama": "oturan turuncu kedi (sivri kulaklar, bıyık, kıvrık kuyruk)",
+      "risk": "dusuk",
+      "bayt": 3166,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "dede",
+      "dosya": "gorseller/dede.svg",
+      "sozcuk": "dede",
+      "taslakNo": 129,
+      "aciklama": "ak saçlı, gözlüklü ve bıyıklı güler yüzlü yaşlı adam büstü",
+      "risk": "orta",
+      "bayt": 2806,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "saat",
+      "dosya": "gorseller/saat.svg",
+      "sozcuk": "saat",
+      "taslakNo": 130,
+      "aciklama": "rakamsız kadranlı çalar masa saati",
+      "risk": "dusuk",
+      "bayt": 2571,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "su",
+      "dosya": "gorseller/su.svg",
+      "sozcuk": "su",
+      "taslakNo": 131,
+      "aciklama": "mavi su dolu bardak ve su damlası",
+      "risk": "orta",
+      "bayt": 1504,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "yun",
+      "dosya": "gorseller/yun.svg",
+      "sozcuk": "yün",
+      "taslakNo": 132,
+      "aciklama": "iki örgü şişli yuvarlak yün yumağı",
+      "risk": "orta",
+      "bayt": 1537,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "ordek",
+      "dosya": "gorseller/ordek.svg",
+      "sozcuk": "ördek",
+      "taslakNo": 133,
+      "aciklama": "suda yüzen sarı ördek (turuncu gaga ve kanat)",
+      "risk": "dusuk",
+      "bayt": 2386,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "yildiz",
+      "dosya": "gorseller/yildiz.svg",
+      "sozcuk": "yıldız",
+      "taslakNo": 134,
+      "aciklama": "beş köşeli sarı yıldız (matematik nesnesiyle aynı çizim)",
+      "risk": "dusuk",
+      "bayt": 1483,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "zil",
+      "dosya": "gorseller/zil.svg",
+      "sozcuk": "zil",
+      "taslakNo": 135,
+      "aciklama": "saplı sarı okul zili",
+      "risk": "dusuk",
+      "bayt": 1897,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "duduk",
+      "dosya": "gorseller/duduk.svg",
+      "sozcuk": "düdük",
+      "taslakNo": 136,
+      "aciklama": "ipin ucunda metal hakem düdüğü",
+      "risk": "orta",
+      "bayt": 1868,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "dondurma",
+      "dosya": "gorseller/dondurma.svg",
+      "sozcuk": "dondurma",
+      "taslakNo": 137,
+      "aciklama": "külahta iki top dondurma",
+      "risk": "dusuk",
+      "bayt": 1902,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "domates",
+      "dosya": "gorseller/domates.svg",
+      "sozcuk": "domates",
+      "taslakNo": 138,
+      "aciklama": "yeşil saplı kırmızı domates",
+      "risk": "dusuk",
+      "bayt": 1431,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "misir",
+      "dosya": "gorseller/misir.svg",
+      "sozcuk": "mısır",
+      "taslakNo": 139,
+      "aciklama": "kabukları açılmış sarı mısır koçanı",
+      "risk": "dusuk",
+      "bayt": 1922,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "zeytin",
+      "dosya": "gorseller/zeytin.svg",
+      "sozcuk": "zeytin",
+      "taslakNo": 140,
+      "aciklama": "yapraklı dalda iki koyu zeytin",
+      "risk": "orta",
+      "bayt": 2583,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "yuzuk",
+      "dosya": "gorseller/yuzuk.svg",
+      "sozcuk": "yüzük",
+      "taslakNo": 141,
+      "aciklama": "mavi taşlı altın yüzük",
+      "risk": "dusuk",
+      "bayt": 1627,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "masa",
+      "dosya": "gorseller/masa.svg",
+      "sozcuk": "masa",
+      "taslakNo": 142,
+      "aciklama": "dört ayaklı ahşap masa",
+      "risk": "dusuk",
+      "bayt": 1489,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "sandalye",
+      "dosya": "gorseller/sandalye.svg",
+      "sozcuk": "sandalye",
+      "taslakNo": 143,
+      "aciklama": "sırtlıklı dört ayaklı ahşap sandalye",
+      "risk": "dusuk",
+      "bayt": 2655,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kuzu",
+      "dosya": "gorseller/kuzu.svg",
+      "sozcuk": "kuzu",
+      "taslakNo": 144,
+      "aciklama": "kabarık beyaz yünlü sevimli kuzu",
+      "risk": "dusuk",
+      "bayt": 2549,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "yatak",
+      "dosya": "gorseller/yatak.svg",
+      "sozcuk": "yatak",
+      "taslakNo": 145,
+      "aciklama": "yastıklı ve yorganlı ahşap yatak",
+      "risk": "dusuk",
+      "bayt": 2685,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "saksi",
+      "dosya": "gorseller/saksi.svg",
+      "sozcuk": "saksı",
+      "taslakNo": 146,
+      "aciklama": "kil saksıda yeşil yapraklı bitki",
+      "risk": "dusuk",
+      "bayt": 2687,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kaz",
+      "dosya": "gorseller/kaz.svg",
+      "sozcuk": "kaz",
+      "taslakNo": 147,
+      "aciklama": "uzun boyunlu beyaz kaz (turuncu gaga ve ayaklar)",
+      "risk": "orta",
+      "bayt": 2264,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "ay",
+      "dosya": "gorseller/ay.svg",
+      "sozcuk": "ay",
+      "taslakNo": 148,
+      "aciklama": "gece göğünde sarı hilal ay",
+      "risk": "dusuk",
+      "bayt": 1423,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "tuzluk",
+      "dosya": "gorseller/tuzluk.svg",
+      "sozcuk": "tuzluk",
+      "taslakNo": 149,
+      "aciklama": "metal delikli kapaklı cam tuzluk",
+      "risk": "orta",
+      "bayt": 1679,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "yilan",
+      "dosya": "gorseller/yilan.svg",
+      "sozcuk": "yılan",
+      "taslakNo": 150,
+      "aciklama": "kıvrılmış güler yüzlü sevimli yeşil yılan",
+      "risk": "dusuk",
+      "bayt": 1507,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "koy",
+      "dosya": "gorseller/koy.svg",
+      "sozcuk": "köy",
+      "taslakNo": 151,
+      "aciklama": "yeşil tepede iki küçük ev, ağaç ve patika",
+      "risk": "orta",
+      "bayt": 2903,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "simit",
+      "dosya": "gorseller/simit.svg",
+      "sozcuk": "simit",
+      "taslakNo": 152,
+      "aciklama": "halka biçimli susamlı simit",
+      "risk": "dusuk",
+      "bayt": 1300,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "tuy",
+      "dosya": "gorseller/tuy.svg",
+      "sozcuk": "tüy",
+      "taslakNo": 153,
+      "aciklama": "eğimli renkli kuş tüyü",
+      "risk": "dusuk",
+      "bayt": 977,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "onluk",
+      "dosya": "gorseller/onluk.svg",
+      "sozcuk": "önlük",
+      "taslakNo": 154,
+      "aciklama": "askılı ve cepli mutfak/resim önlüğü",
+      "risk": "orta",
+      "bayt": 1297,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "zar",
+      "dosya": "gorseller/zar.svg",
+      "sozcuk": "zar",
+      "taslakNo": 155,
+      "aciklama": "üç boyutlu noktalı oyun zarı (rakamsız)",
+      "risk": "dusuk",
+      "bayt": 1587,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    }
+  ],
+  "resimsiz": []
+}

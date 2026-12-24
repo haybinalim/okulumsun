@@ -20,6 +20,9 @@ import type { TurGorselDizini } from '../../src/content/schema/turGorsel';
 import type { GorselTanimi, ResimsizTanimi } from './gorsel/ortak';
 import { GRUP1, GRUP1_RESIMSIZ } from './gorsel/grup1';
 import { GRUP2, GRUP2_RESIMSIZ } from './gorsel/grup2';
+import { GRUP3, GRUP3_RESIMSIZ } from './gorsel/grup3';
+import { GRUP4, GRUP4_RESIMSIZ } from './gorsel/grup4';
+import { GRUP5, GRUP5_RESIMSIZ } from './gorsel/grup5';
 
 export const GORSEL_GRUPLARI: readonly {
   readonly grup: number;
@@ -28,6 +31,9 @@ export const GORSEL_GRUPLARI: readonly {
 }[] = [
   { grup: 1, gorseller: GRUP1, resimsiz: GRUP1_RESIMSIZ },
   { grup: 2, gorseller: GRUP2, resimsiz: GRUP2_RESIMSIZ },
+  { grup: 3, gorseller: GRUP3, resimsiz: GRUP3_RESIMSIZ },
+  { grup: 4, gorseller: GRUP4, resimsiz: GRUP4_RESIMSIZ },
+  { grup: 5, gorseller: GRUP5, resimsiz: GRUP5_RESIMSIZ },
 ].filter((g) => g.gorseller.length > 0 || g.resimsiz.length > 0);
 
 const KAYNAK =

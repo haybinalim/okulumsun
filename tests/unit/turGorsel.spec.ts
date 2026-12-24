@@ -96,10 +96,12 @@ describe('görsel verisi', () => {
     expect(rapor, 'istenen ama klibi "var" olmayan klipler: sözcüğü havuzdan çıkar ya da klibi üret').toEqual([]);
   }, 60_000);
 
-  it('bütün denetimler temiz; her görsel teyit bekliyor (yayın kapısı)', () => {
+  it('bütün denetimler temiz; 5 grup dolu (≥150 görsel); her görsel teyit bekliyor (yayın kapısı)', () => {
     expect(gorselDizinleriniDenetle(DIZINLER, DOSYALAR)).toEqual([]);
+    expect(DIZINLER.map((d) => d.grup)).toEqual([1, 2, 3, 4, 5]);
+    for (const d of DIZINLER) expect(d.gorseller.length, `grup ${d.grup}`).toBeGreaterThanOrEqual(15);
     const toplam = DIZINLER.reduce((t, d) => t + d.gorseller.length, 0);
-    expect(toplam).toBeGreaterThanOrEqual(15);
+    expect(toplam).toBeGreaterThanOrEqual(150);
     expect(gorselTeyitBekleyenler(DIZINLER)).toHaveLength(toplam);
   });
 

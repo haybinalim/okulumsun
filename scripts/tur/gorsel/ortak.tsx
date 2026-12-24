@@ -6,12 +6,22 @@
  * Yalnız üretici (`scripts/tur/gorsel-uret.tsx`) kullanır; çalışma anı paketine girmez.
  */
 import type { ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { Govde, Parca, Zemin } from '../../../src/ui/svg/Govde';
+import { Sprite } from '../../../src/ui/svg/Sprite';
+import type { NesneSprite } from '../../../src/exercises/types';
 import { nesneTonlari } from '../../../src/ui/svg/renkTonlari';
 import { INCE, KONTUR, daire, yuvarlakDikdortgen, aynala } from '../../../src/ui/svg/cizimYardimcilari';
 import { TUR_TEMEL } from '../../../src/content/dersler/tur/gorselPaleti';
 
 export { Zemin, daire, yuvarlakDikdortgen, aynala, INCE, KONTUR };
+
+/** Matematik nesnesinin çizimini (iç öğeleri) aynen alır; kimlikler üreticide yeniden adlandırılır. */
+export function NesneSpritei({ ad }: { ad: NesneSprite }) {
+  const ham = renderToStaticMarkup(<Sprite name={ad} size={100} />);
+  const ic = ham.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+  return <g dangerouslySetInnerHTML={{ __html: ic }} />;
+}
 
 export type Risk = 'dusuk' | 'orta' | 'yuksek';
 

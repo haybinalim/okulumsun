@@ -1,0 +1,401 @@
+{
+  "surum": 1,
+  "programSurumu": "tymm-turkce-2026-09-02",
+  "grup": 5,
+  "kaynak": "Özgün çizim: scripts/tur/gorsel-uret.tsx (kodla yazılmış SVG; üçüncü taraf/YZ/emoji yok, KG-104). Sözcükler: Okuma Yazma sözcük listesi taslağı (iki öğretmen teyidi bekliyor).",
+  "resimliSozcukler": [
+    "top",
+    "fil",
+    "peynir",
+    "havuz",
+    "pijama",
+    "park",
+    "kapı",
+    "karpuz",
+    "köpek",
+    "portakal",
+    "pasta",
+    "patates",
+    "horoz",
+    "havuç",
+    "halı",
+    "vazo",
+    "valiz",
+    "vapur",
+    "ağaç",
+    "dağ",
+    "yağmur",
+    "fırça",
+    "fener",
+    "fındık",
+    "fincan",
+    "fare",
+    "şapka",
+    "civciv",
+    "ceviz",
+    "jet"
+  ],
+  "gorseller": [
+    {
+      "id": "top",
+      "dosya": "gorseller/top.svg",
+      "sozcuk": "top",
+      "taslakNo": 186,
+      "aciklama": "mavi top (matematik nesnesiyle aynı çizim)",
+      "risk": "dusuk",
+      "bayt": 1010,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "fil",
+      "dosya": "gorseller/fil.svg",
+      "sozcuk": "fil",
+      "taslakNo": 187,
+      "aciklama": "büyük kulaklı ve uzun hortumlu sevimli fil",
+      "risk": "dusuk",
+      "bayt": 2447,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "peynir",
+      "dosya": "gorseller/peynir.svg",
+      "sozcuk": "peynir",
+      "taslakNo": 188,
+      "aciklama": "delikli üçgen sarı peynir dilimi",
+      "risk": "dusuk",
+      "bayt": 1077,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "havuz",
+      "dosya": "gorseller/havuz.svg",
+      "sozcuk": "havuz",
+      "taslakNo": 189,
+      "aciklama": "merdivenli mavi yüzme havuzu",
+      "risk": "orta",
+      "bayt": 1037,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "pijama",
+      "dosya": "gorseller/pijama.svg",
+      "sozcuk": "pijama",
+      "taslakNo": 190,
+      "aciklama": "yıldızlı iki parça pijama takımı",
+      "risk": "orta",
+      "bayt": 1459,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "park",
+      "dosya": "gorseller/park.svg",
+      "sozcuk": "park",
+      "taslakNo": 191,
+      "aciklama": "kaydırak ve ağaçlı çocuk parkı",
+      "risk": "orta",
+      "bayt": 1445,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kapi",
+      "dosya": "gorseller/kapi.svg",
+      "sozcuk": "kapı",
+      "taslakNo": 192,
+      "aciklama": "tokmaklı ve panelli ahşap kapı",
+      "risk": "dusuk",
+      "bayt": 1393,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "karpuz",
+      "dosya": "gorseller/karpuz.svg",
+      "sozcuk": "karpuz",
+      "taslakNo": 193,
+      "aciklama": "çekirdekli kırmızı karpuz dilimi",
+      "risk": "dusuk",
+      "bayt": 1181,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "kopek",
+      "dosya": "gorseller/kopek.svg",
+      "sozcuk": "köpek",
+      "taslakNo": 194,
+      "aciklama": "sarkık kulaklı ve tasmalı sevimli köpek",
+      "risk": "dusuk",
+      "bayt": 2997,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "portakal",
+      "dosya": "gorseller/portakal.svg",
+      "sozcuk": "portakal",
+      "taslakNo": 195,
+      "aciklama": "yapraklı yuvarlak turuncu portakal",
+      "risk": "dusuk",
+      "bayt": 1458,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "pasta",
+      "dosya": "gorseller/pasta.svg",
+      "sozcuk": "pasta",
+      "taslakNo": 196,
+      "aciklama": "tek mumlu kremalı doğum günü pastası",
+      "risk": "dusuk",
+      "bayt": 2627,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "patates",
+      "dosya": "gorseller/patates.svg",
+      "sozcuk": "patates",
+      "taslakNo": 197,
+      "aciklama": "yan yana iki kahverengi patates",
+      "risk": "orta",
+      "bayt": 1429,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "horoz",
+      "dosya": "gorseller/horoz.svg",
+      "sozcuk": "horoz",
+      "taslakNo": 198,
+      "aciklama": "kırmızı ibikli ve renkli kuyruklu horoz",
+      "risk": "dusuk",
+      "bayt": 3349,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "havuc",
+      "dosya": "gorseller/havuc.svg",
+      "sozcuk": "havuç",
+      "taslakNo": 199,
+      "aciklama": "yeşil yapraklı turuncu havuç",
+      "risk": "dusuk",
+      "bayt": 2311,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "hali",
+      "dosya": "gorseller/hali.svg",
+      "sozcuk": "halı",
+      "taslakNo": 200,
+      "aciklama": "saçaklı ve geometrik desenli halı",
+      "risk": "orta",
+      "bayt": 955,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "vazo",
+      "dosya": "gorseller/vazo.svg",
+      "sozcuk": "vazo",
+      "taslakNo": 201,
+      "aciklama": "içinde iki çiçek olan seramik vazo",
+      "risk": "dusuk",
+      "bayt": 1993,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "valiz",
+      "dosya": "gorseller/valiz.svg",
+      "sozcuk": "valiz",
+      "taslakNo": 202,
+      "aciklama": "saplı ve tekerlekli seyahat valizi",
+      "risk": "dusuk",
+      "bayt": 1298,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "vapur",
+      "dosya": "gorseller/vapur.svg",
+      "sozcuk": "vapur",
+      "taslakNo": 203,
+      "aciklama": "sarı bacalı beyaz şehir hattı vapuru",
+      "risk": "orta",
+      "bayt": 2064,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "agac",
+      "dosya": "gorseller/agac.svg",
+      "sozcuk": "ağaç",
+      "taslakNo": 204,
+      "aciklama": "kalın gövdeli ve gür yapraklı ağaç",
+      "risk": "dusuk",
+      "bayt": 1371,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "dag",
+      "dosya": "gorseller/dag.svg",
+      "sozcuk": "dağ",
+      "taslakNo": 205,
+      "aciklama": "karlı zirveli iki yüksek dağ",
+      "risk": "dusuk",
+      "bayt": 1093,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "yagmur",
+      "dosya": "gorseller/yagmur.svg",
+      "sozcuk": "yağmur",
+      "taslakNo": 206,
+      "aciklama": "gri buluttan düşen mavi yağmur damlaları",
+      "risk": "dusuk",
+      "bayt": 1454,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "firca",
+      "dosya": "gorseller/firca.svg",
+      "sozcuk": "fırça",
+      "taslakNo": 207,
+      "aciklama": "ahşap saplı resim/boya fırçası",
+      "risk": "dusuk",
+      "bayt": 1452,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "fener",
+      "dosya": "gorseller/fener.svg",
+      "sozcuk": "fener",
+      "taslakNo": 208,
+      "aciklama": "ışığı yanan el feneri",
+      "risk": "orta",
+      "bayt": 1518,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "findik",
+      "dosya": "gorseller/findik.svg",
+      "sozcuk": "fındık",
+      "taslakNo": 209,
+      "aciklama": "yeşil çanağı içinde kahverengi fındık",
+      "risk": "orta",
+      "bayt": 1499,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "fincan",
+      "dosya": "gorseller/fincan.svg",
+      "sozcuk": "fincan",
+      "taslakNo": 210,
+      "aciklama": "kulplu porselen fincan ve alt tabağı",
+      "risk": "dusuk",
+      "bayt": 1809,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "fare",
+      "dosya": "gorseller/fare.svg",
+      "sozcuk": "fare",
+      "taslakNo": 211,
+      "aciklama": "büyük yuvarlak kulaklı ve uzun kuyruklu sevimli fare",
+      "risk": "dusuk",
+      "bayt": 2426,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "sapka",
+      "dosya": "gorseller/sapka.svg",
+      "sozcuk": "şapka",
+      "taslakNo": 212,
+      "aciklama": "şeritli hasır/kumaş şapka",
+      "risk": "dusuk",
+      "bayt": 1343,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "civciv",
+      "dosya": "gorseller/civciv.svg",
+      "sozcuk": "civciv",
+      "taslakNo": 213,
+      "aciklama": "sarı tüylü ve turuncu gagalı küçük civciv",
+      "risk": "dusuk",
+      "bayt": 2938,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "ceviz",
+      "dosya": "gorseller/ceviz.svg",
+      "sozcuk": "ceviz",
+      "taslakNo": 214,
+      "aciklama": "girintili kahverengi bütün ceviz ve yarım içi",
+      "risk": "orta",
+      "bayt": 1703,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    },
+    {
+      "id": "jet",
+      "dosya": "gorseller/jet.svg",
+      "sozcuk": "jet",
+      "taslakNo": 215,
+      "aciklama": "sivri burunlu ve bulut izli jet uçağı",
+      "risk": "dusuk",
+      "bayt": 1717,
+      "teyit": {
+        "durum": "bekliyor"
+      }
+    }
+  ],
+  "resimsiz": []
+}
