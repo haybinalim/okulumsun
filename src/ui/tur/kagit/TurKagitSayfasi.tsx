@@ -1,4 +1,3 @@
-import type { TurHamleGlifi } from '../../../content/schema/turHamle';
 import { SATIR, yolVerisi } from '../hamleCizim';
 import {
   A4,
@@ -14,6 +13,7 @@ import {
   KALIBRASYON_NOTU,
   glifEniMm,
   kisaMetinSigdirma,
+  type KagitGlifi,
   type KagitSatiri,
   type TurKagitSayfasi as Sayfa,
 } from './turKagidi';
@@ -38,9 +38,9 @@ export function TurKagitSayfasi({
   readonly sayfa: Sayfa;
   /** Aynı setin eve bağlantısı (Adım 81); yoksa alt bilgi eskisi gibi. `hata` ise görünür uyarı. */
   readonly eve?: EveKarekodu;
-  readonly glif?: TurHamleGlifi;
+  readonly glif?: KagitGlifi;
   /** Destek kâğıdı: satırın `glifSirasi` buradan seçer. */
-  readonly glifler?: readonly TurHamleGlifi[];
+  readonly glifler?: readonly KagitGlifi[];
 }) {
   return (
     <svg
@@ -120,7 +120,7 @@ function Glif({
   kalem,
   olcek = 1,
 }: {
-  glif: TurHamleGlifi;
+  glif: KagitGlifi;
   x: number;
   y: number;
   kalem: Kalem;
@@ -157,7 +157,7 @@ function Glif({
   );
 }
 
-function Satir({ satir, glif }: { readonly satir: KagitSatiri; readonly glif?: TurHamleGlifi }) {
+function Satir({ satir, glif }: { readonly satir: KagitSatiri; readonly glif?: KagitGlifi }) {
   return (
     <g data-satir-kipi={satir.kip}>
       <Dizge y={satir.y} />
@@ -191,7 +191,7 @@ function ucOku(noktalar: readonly (readonly [number, number])[], boy: number): s
  * Üstte yazılış sırası: her hamle ayrı karede (önceki hamleler açık gri, sıradaki siyah ve kalın, başlangıçta dolu
  * nokta, uçta yön oku, karenin üstünde numarası). Renk yok: sıra numarayla ve gri/siyah ayrımıyla, gri baskıda okunur.
  */
-function BuyukOrnek({ glif, kutu }: { glif: TurHamleGlifi; kutu: NonNullable<Sayfa['ornek']> }) {
+function BuyukOrnek({ glif, kutu }: { glif: KagitGlifi; kutu: NonNullable<Sayfa['ornek']> }) {
   const olcek = kutu.dizgeMm / DIZGE_MM;
   const s = BIRIM_MM * olcek;
   const n = glif.hamleler.length;

@@ -92,6 +92,8 @@ const TurOyunlar = lazy(() => import('./oyunlar/TurOyunlar'));
 const OkumaCarki = lazy(() => import('./oyunlar/OkumaCarki'));
 const SozcukTreni = lazy(() => import('./oyunlar/SozcukTreni'));
 const HarfBovlingi = lazy(() => import('./oyunlar/HarfBovlingi'));
+/** Çizgi atölyesi (Adım 85, yazıya hazırlık): ayrı tembel parça (`CizgiAtolyesi-*.js`). */
+const CizgiAtolyesi = lazy(() => import('./CizgiAtolyesi'));
 
 /**
  * Set hazırla ekindeki kâğıt düğmeleri (Adım 81, E4): dikte sayfası ve bugünkü sesin harf kâğıdı, alt bilgisinde aynı
@@ -134,7 +136,8 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
     else if (ekran.ekran === 'etkinlik') turEkraniAc(ekran.geri ?? { ekran: 'etkinlikler' });
     else if (ekran.ekran === 'oyun')
       turEkraniAc(ekran.geri ?? { ekran: 'oyunlar', ...(ekran.takimSayisi ? { takimSayisi: ekran.takimSayisi } : {}) });
-    else if (ekran.ekran === 'koro' || ekran.ekran === 'metin' || ekran.ekran === 'hissettirme') turEkraniAc(ekran.geri ?? { ekran: 'giris' });
+    else if (ekran.ekran === 'koro' || ekran.ekran === 'metin' || ekran.ekran === 'hissettirme' || ekran.ekran === 'cizgi')
+      turEkraniAc(ekran.geri ?? { ekran: 'giris' });
     else if (ekran.ekran === 'giris') {
       dersSecimineDon();
       turEkraniKapat();
@@ -186,7 +189,9 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
           </Suspense>
         ) : ekran.ekran === 'set' ? (
           <SetAkisi adimlar={ekran.adimlar} sira={ekran.sira} geri={ekran.geri} />
-        ) : ekran.ekran === 'kagitlar' || ekran.ekran === 'kagit' ? (
+        ) : ekran.ekran === 'kagitlar' ||
+          ekran.ekran === 'kagit' ||
+          (ekran.ekran === 'kagitSecimi' && ekran.tur === 'cizgi') ? (
           <Suspense fallback={null}>
             <TurKagitEkranlari ekran={ekran} />
           </Suspense>
@@ -198,6 +203,10 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
           <EtkinlikSecimi />
         ) : ekran.ekran === 'etkinlik' ? (
           <TurEtkinlikEkrani sablon={ekran.sablon} zorluk={ekran.zorluk} tohum={ekran.tohum} geri={ekran.geri} />
+        ) : ekran.ekran === 'cizgi' ? (
+          <Suspense fallback={null}>
+            <CizgiAtolyesi ilkDesen={ekran.desen} />
+          </Suspense>
         ) : ekran.ekran === 'oyunlar' ? (
           <Suspense fallback={null}>
             <TurOyunlar ilkTakim={ekran.takimSayisi ?? 0} />

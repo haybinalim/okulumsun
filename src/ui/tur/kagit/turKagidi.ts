@@ -12,7 +12,23 @@
  *  - Renk yok (siyah/gri): gri baskıda aynı okunur. Puan yok; öğrenci verisi yok (kâğıt kodu yalnız tür + glif).
  */
 import type { TurHamleGlifi } from '../../../content/schema/turHamle';
+import {
+  cizgiDeseniBul,
+  cizgiKagitGlifi,
+  gecerliCizgiKoduMu,
+  type CizgiBoyu,
+  type CizgiKodu,
+} from '../../../content/dersler/tur/cizgiAtolyesi';
 import { SATIR } from '../hamleCizim';
+
+export interface KagitGlifi {
+  readonly genislik: number;
+  readonly hamleler: readonly {
+    readonly sira: number;
+    readonly noktalar: readonly (readonly [number, number])[];
+    readonly aciklama?: string;
+  }[];
+}
 
 export const A4 = { en: 210, boy: 297, kenar: 12 } as const;
 /** Bir satır dizgesinin yüksekliği (üst → taban), mm. */
@@ -57,14 +73,15 @@ export const ICERIK = {
   boy: A4.boy - 2 * A4.kenar - UST_BANT_MM - ALT_BANT_MM,
 } as const;
 
-export type TurKagitTuru = 'harf' | 'rakam' | 'dikte' | 'gozlem' | 'destek';
+export type TurKagitTuru = 'harf' | 'rakam' | 'dikte' | 'gozlem' | 'destek' | 'cizgi';
 
 export type TurKagitIstegi =
   | { readonly tur: 'harf'; readonly bicim: 'kucuk' | 'buyuk'; readonly glif: string }
   | { readonly tur: 'rakam'; readonly bicim: 'rakam'; readonly glif: string }
   | { readonly tur: 'dikte' }
   | { readonly tur: 'gozlem' }
-  | { readonly tur: 'destek'; readonly glifler: readonly DestekGlifi[] };
+  | { readonly tur: 'destek'; readonly glifler: readonly DestekGlifi[] }
+  | { readonly tur: 'cizgi'; readonly kod: CizgiKodu; readonly boy: CizgiBoyu };
 
 /** Destek kâğıdında bir glif (öğretmen seçer; en çok `DESTEK_EN_COK`). */
 export interface DestekGlifi {
@@ -80,10 +97,11 @@ const BUYUK = 'ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ';
 
 /**
  * Kâğıt kodu (`?arsiv=tur-…`): `tur-harf-a`, `tur-harf-A`, `tur-rakam-3`, `tur-dikte`, `tur-gozlem`, destek kâğıdı
- * `tur-destek-a.n.E.4` (glifler noktayla, seçim sırasıyla; rakam 0–9). Büyük/küçük harf anlamlı. Kod yalnız glif
- * seçimini taşır, öğrenciye ait hiçbir şey taşımaz; uygulama saklamaz.
+ * `tur-destek-a.n.E.4` (glifler noktayla, seçim sırasıyla; rakam 0–9), çizgi kâğıdı `tur-cizgi-<kod>` (küçük boy `-k`).
+ * Büyük/küçük harf anlamlı. Kod yalnız glif/çizgi seçimini taşır, öğrenciye ait hiçbir şey taşımaz; uygulama saklamaz.
  */
 export function turKagitKodu(i: TurKagitIstegi): string {
+  if (i.tur === 'cizgi') return i.boy === 'kucuk' ? `tur-cizgi-${i.kod}-k` : `tur-cizgi-${i.kod}`;
   if (i.tur === 'destek') return `tur-destek-${i.glifler.map((g) => g.glif).join('.')}`;
   return i.tur === 'dikte' || i.tur === 'gozlem' ? `tur-${i.tur}` : `tur-${i.tur}-${i.glif}`;
 }
@@ -105,6 +123,10 @@ export function turKagitKoduCoz(ham: string): TurKagitIstegi | null {
   }
   if (kod === 'tur-dikte') return { tur: 'dikte' };
   if (kod === 'tur-gozlem') return { tur: 'gozlem' };
+  const c = /^tur-cizgi-([a-z-]+?)(-k)?$/u.exec(kod);
+  if (c) {
+    return gecerliCizgiKoduMu(c[1]) ? { tur: 'cizgi', kod: c[1], boy: c[2] ? 'kucuk' : 'buyuk' } : null;
+  }
   const d = /^tur-destek-(.+)$/u.exec(kod);
   if (d) {
     const parcalar = d[1].split('.');
@@ -326,17 +348,55 @@ export function destekGlifleri(i: TurKagitIstegi, glifler: readonly TurHamleGlif
   return i.glifler.flatMap((d) => glifler.filter((g) => g.bicim === d.bicim && g.glif === d.glif));
 }
 
+/** Çizgi kâğıdı (Adım 85): yazıya hazırlık, üstte büyük model, sonra 3 izleme, 3 birleştirme ve 3 bağımsız satır. */
+export function cizgiSayfasi(i: Extract<TurKagitIstegi, { tur: 'cizgi' }>): TurKagitSayfasi {
+  const desen = cizgiDeseniBul(i.kod);
+  const g = cizgiKagitGlifi(i.kod, i.boy);
+  const ornekBoy = ORNEK_DIZGE_MM * (110 / 60) + 8;
+  const ornek: OrnekKutusu = { x: ICERIK.x, y: ICERIK.y, dizgeMm: ORNEK_DIZGE_MM, en: ICERIK.en, boy: ornekBoy };
+  const ilkUst = ICERIK.y + ornekBoy + 10;
+  const en = glifEniMm(g);
+  const solX = ICERIK.x + 2;
+  const sagX = ICERIK.x + ICERIK.en - 2;
+  let kopyalar: number[];
+  if (desen.grup === 'duzenli') {
+    const kopyaBas = solX + en + Math.max(8, en);
+    kopyalar = kopyaKonumlari(g, kopyaBas, sagX);
+  } else {
+    kopyalar = [];
+    for (let x = solX + en; x + en <= sagX + 1e-9; x += en) {
+      kopyalar.push(+x.toFixed(3));
+    }
+  }
+  const satirlar = SATIR_KIPLERI.map((kip, n) => ({
+    kip,
+    y: +(ilkUst + n * SATIR_ADIMI_MM).toFixed(3),
+    ornekX: solX,
+    kopyalar: kip === 'bagimsiz' ? [] : kopyalar,
+  }));
+  const boyAdi = i.boy === 'buyuk' ? 'büyük' : 'küçük';
+  return {
+    kod: turKagitKodu(i),
+    baslik: `Çizgi: ${desen.ad} (${boyAdi})`,
+    altBaslik: `${desen.aciklama} Kesik çizginin ve noktaların üzerinden geç, son satırlarda kendin çiz.`,
+    ornek,
+    satirlar,
+    gozlem: [],
+  };
+}
+
 /** İsteğin glifini hamle verisinde bulur (`bicim` + `glif`). */
 export function istekGlifi(i: TurKagitIstegi, glifler: readonly TurHamleGlifi[]): TurHamleGlifi | undefined {
-  if (i.tur === 'dikte' || i.tur === 'gozlem' || i.tur === 'destek') return undefined;
+  if (i.tur === 'dikte' || i.tur === 'gozlem' || i.tur === 'destek' || i.tur === 'cizgi') return undefined;
   return glifler.find((g) => g.bicim === i.bicim && g.glif === i.glif);
 }
 
-/** Bir kâğıt isteğinin sayfaları (v1'de her tür tek sayfa; sayfa tavanı: harf kâğıdı 1, set ≤ 4). */
+/** Bir kâğıt isteğinin sayfaları (v1'de her tür tek sayfa; sayfa tavanı: harf/çizgi kâğıdı 1, set ≤ 4). */
 export function turKagitSayfalari(
   i: TurKagitIstegi,
   glifler: readonly TurHamleGlifi[],
-): { sayfa: TurKagitSayfasi; glif?: TurHamleGlifi; glifler?: readonly TurHamleGlifi[] }[] {
+): { sayfa: TurKagitSayfasi; glif?: KagitGlifi; glifler?: readonly KagitGlifi[] }[] {
+  if (i.tur === 'cizgi') return [{ sayfa: cizgiSayfasi(i), glif: cizgiKagitGlifi(i.kod, i.boy) }];
   if (i.tur === 'dikte') return [{ sayfa: dikteSayfasi() }];
   if (i.tur === 'destek') {
     const g = destekGlifleri(i, glifler);

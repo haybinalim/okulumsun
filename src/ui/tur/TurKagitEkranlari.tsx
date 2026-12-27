@@ -5,11 +5,18 @@
  * tarayıcının yazdırma penceresi (`window.print`); baskı kopyası `#root` dışında (`TurKagitlari`). Hiçbir şey saklanmaz:
  * destek seçimi yalnız bellekteki ekran durumunda, kâğıt kodu yalnız gliflerdir (öğrenci verisi yok). Ses yok.
  */
+import { useState } from 'react';
 import type { TurHamleGlifi } from '../../content/schema/turHamle';
 import { HARF_GRUPLARI } from '../../content/dersler/tur/alfabe';
+import {
+  birimYol,
+  gruptakiDesenler,
+  type CizgiBoyu,
+  type CizgiGrubu,
+} from '../../content/dersler/tur/cizgiAtolyesi';
 import type { SetDuzeyi } from '../../content/dersler/tur/turSet';
 import { BigButton } from '../primitives/BigButton';
-import { glifAdi, glifAnahtari, sekmeGlifleri } from './hamleCizim';
+import { glifAdi, glifAnahtari, sekmeGlifleri, yolVerisi } from './hamleCizim';
 import { TurKagitlari } from './kagit/TurArsivKagidi';
 import { DESTEK_EN_COK, turKagitKodu, type DestekGlifi, type TurKagitIstegi } from './kagit/turKagidi';
 import { eveLinkKoku } from '../../platform/kanonikKok';
@@ -34,6 +41,9 @@ export function KagitMenusu() {
     <main aria-label="Kâğıtlar" style={{ ...ekranStili, justifyContent: 'space-between' }}>
       <Baslik baslik="Kâğıtlar" alt="Yazdırılacak kâğıdı seçin. Uygulama hiçbir kâğıdı ya da seçimi saklamaz." />
       <div role="group" aria-label="Kâğıt türleri" style={{ ...satirStili, gap: 'var(--size-gap)' }}>
+        <BigButton label="Çizgi kâğıdı" onPress={() => turEkraniAc({ ekran: 'kagitSecimi', tur: 'cizgi' })}>
+          <span style={{ padding: '0 0.4em' }}>Çizgi</span>
+        </BigButton>
         <BigButton label="Harf ve rakam kâğıdı" onPress={() => turEkraniAc({ ekran: 'kagitSecimi', tur: 'harf' })}>
           <span style={{ padding: '0 0.4em' }}>Harf ve rakam</span>
         </BigButton>
@@ -184,10 +194,83 @@ export function KagitOnizleme({ istek, eve }: { istek: TurKagitIstegi; eve?: { d
   );
 }
 
+function CizgiKagitSecimi() {
+  const [grup, setGrup] = useState<CizgiGrubu>('duzenli');
+  const [boy, setBoy] = useState<CizgiBoyu>('buyuk');
+  const liste = gruptakiDesenler(grup);
+  const dugmeStili = { minHeight: 'max(44px, calc(var(--size-tap-min) * 0.72))', padding: '0 0.65em', fontSize: 'var(--text-adult)' } as const;
+  return (
+    <main data-yetiskin="" aria-label="Çizgi kâğıdı" style={{ ...ekranStili, justifyContent: 'space-between', gap: 'var(--size-gap-tight)' }}>
+      <Baslik baslik="Çizgi kâğıdı" alt="Yazıya hazırlık için çizgi desenini ve boyunu seçin. Tek sayfa A4 olarak yazdırılır." />
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--size-gap)', width: '100%' }}>
+        <div role="group" aria-label="Çizgi grubu ve boyu" style={satirStili}>
+          {(['duzenli', 'duzensiz'] as const).map((g) => (
+            <BigButton
+              key={g}
+              label={g === 'duzenli' ? 'Düzenli' : 'Düzensiz'}
+              data-yetiskin=""
+              ariaPressed={grup === g}
+              variant={grup === g ? 'accent' : 'solid'}
+              style={dugmeStili}
+              onPress={() => setGrup(g)}
+            >
+              <span>{g === 'duzenli' ? 'Düzenli' : 'Düzensiz'}</span>
+            </BigButton>
+          ))}
+          {(['buyuk', 'kucuk'] as const).map((b) => (
+            <BigButton
+              key={b}
+              label={b === 'buyuk' ? 'Büyük boy' : 'Küçük boy'}
+              data-yetiskin=""
+              ariaPressed={boy === b}
+              variant={boy === b ? 'accent' : 'solid'}
+              style={dugmeStili}
+              onPress={() => setBoy(b)}
+            >
+              <span>{b === 'buyuk' ? 'Büyük' : 'Küçük'}</span>
+            </BigButton>
+          ))}
+        </div>
+        <div role="group" aria-label="Çizgi desenleri" style={satirStili}>
+          {liste.map((d) => {
+            const yol = birimYol(d.kod, boy);
+            return (
+              <BigButton
+                key={d.kod}
+                label={`${d.ad} (${boy === 'buyuk' ? 'büyük' : 'küçük'})`}
+                data-yetiskin=""
+                style={{ minHeight: 'max(64px, calc(var(--size-tap-min) * 0.9))', padding: '0.35em 0.6em', fontSize: 'var(--text-adult)' }}
+                onPress={() =>
+                  turEkraniAc({
+                    ekran: 'kagit',
+                    istek: { tur: 'cizgi', kod: d.kod, boy },
+                    geri: { ekran: 'kagitSecimi', tur: 'cizgi' },
+                  })
+                }
+              >
+                <span style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15em' }}>
+                  <svg viewBox={`-2 14 ${d.birimGenislik + 4} 72`} aria-hidden="true" style={{ width: '4.5em', height: '2em' }}>
+                    <line x1={0} x2={d.birimGenislik} y1={20} y2={20} stroke="#A8A29E" strokeWidth={1.2} />
+                    <line x1={0} x2={d.birimGenislik} y1={50} y2={50} stroke="#A8A29E" strokeWidth={1} strokeDasharray="3 2.5" />
+                    <line x1={0} x2={d.birimGenislik} y1={80} y2={80} stroke="#A8A29E" strokeWidth={1.2} />
+                    <path d={yolVerisi(yol)} fill="none" stroke="#1E293B" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  <span>{d.ad}</span>
+                </span>
+              </BigButton>
+            );
+          })}
+        </div>
+      </div>
+    </main>
+  );
+}
+
 type KagitEkraniDurumu = Extract<TurEkrani, { ekran: 'kagitlar' | 'kagitSecimi' | 'kagit' }>;
 
 export default function TurKagitEkrani({ ekran, glifler }: { ekran: KagitEkraniDurumu; glifler?: readonly TurHamleGlifi[] }) {
   if (ekran.ekran === 'kagitlar') return <KagitMenusu />;
   if (ekran.ekran === 'kagit') return <KagitOnizleme istek={ekran.istek} eve={ekran.eve} />;
+  if (ekran.tur === 'cizgi') return <CizgiKagitSecimi />;
   return glifler ? <KagitSecimi glifler={glifler} durum={ekran} /> : null;
 }
