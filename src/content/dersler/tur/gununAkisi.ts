@@ -31,6 +31,7 @@ export type AkisHedefi =
       readonly sablonlar: readonly AkisSablonu[];
       readonly koro?: true;
       readonly metin?: true;
+      readonly dikteDefteri?: true;
       readonly oyunlar?: readonly TurOyunKodu[];
     }
   /** Yazılış gösterimi; `ekSablonlar` aynı basamakta açılabilen etkinlikler (Adım 79: harfi parçalardan kur, harf avı). */
@@ -69,8 +70,8 @@ export const AKIS_BASAMAKLARI: readonly AkisBasamagi[] = [
   {
     kod: '7',
     ad: 'Dikte',
-    aciklama: 'T-07; hatalı sözcüğü bul T-16; 2. gruptan noktalama T-11, büyük harf T-12, metni oku soruyu cevapla T-13',
-    hedef: { tur: 'etkinlik', sablonlar: ['T-07', 'T-16', 'T-11', 'T-12', 'T-13'] },
+    aciklama: 'T-07, dikte defteri; hatalı sözcüğü bul T-16; 2. gruptan noktalama T-11, büyük harf T-12, metni oku soruyu cevapla T-13',
+    hedef: { tur: 'etkinlik', sablonlar: ['T-07', 'T-16', 'T-11', 'T-12', 'T-13'], dikteDefteri: true },
   },
   {
     kod: '8',

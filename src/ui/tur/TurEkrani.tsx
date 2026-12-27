@@ -94,6 +94,8 @@ const SozcukTreni = lazy(() => import('./oyunlar/SozcukTreni'));
 const HarfBovlingi = lazy(() => import('./oyunlar/HarfBovlingi'));
 /** Çizgi atölyesi (Adım 85, yazıya hazırlık): ayrı tembel parça (`CizgiAtolyesi-*.js`). */
 const CizgiAtolyesi = lazy(() => import('./CizgiAtolyesi'));
+/** Etkileşimli dikte defteri (Adım 86): ayrı tembel parça (`DikteDefteri-*.js`). */
+const DikteDefteri = lazy(() => import('./DikteDefteri'));
 
 /**
  * Set hazırla ekindeki kâğıt düğmeleri (Adım 81, E4): dikte sayfası ve bugünkü sesin harf kâğıdı, alt bilgisinde aynı
@@ -136,7 +138,13 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
     else if (ekran.ekran === 'etkinlik') turEkraniAc(ekran.geri ?? { ekran: 'etkinlikler' });
     else if (ekran.ekran === 'oyun')
       turEkraniAc(ekran.geri ?? { ekran: 'oyunlar', ...(ekran.takimSayisi ? { takimSayisi: ekran.takimSayisi } : {}) });
-    else if (ekran.ekran === 'koro' || ekran.ekran === 'metin' || ekran.ekran === 'hissettirme' || ekran.ekran === 'cizgi')
+    else if (
+      ekran.ekran === 'koro' ||
+      ekran.ekran === 'metin' ||
+      ekran.ekran === 'hissettirme' ||
+      ekran.ekran === 'cizgi' ||
+      ekran.ekran === 'dikteDefteri'
+    )
       turEkraniAc(ekran.geri ?? { ekran: 'giris' });
     else if (ekran.ekran === 'giris') {
       dersSecimineDon();
@@ -206,6 +214,10 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
         ) : ekran.ekran === 'cizgi' ? (
           <Suspense fallback={null}>
             <CizgiAtolyesi ilkDesen={ekran.desen} />
+          </Suspense>
+        ) : ekran.ekran === 'dikteDefteri' ? (
+          <Suspense fallback={null}>
+            <DikteDefteri ilkSeviye={ekran.seviye} />
           </Suspense>
         ) : ekran.ekran === 'oyunlar' ? (
           <Suspense fallback={null}>

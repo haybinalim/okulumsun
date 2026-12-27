@@ -4,6 +4,7 @@ import type { TurSablonKodu, TurZorluk } from '../../content/dersler/tur/sablonl
 import type { SetAdimi } from '../../content/dersler/tur/turSet';
 import type { TakimSayisi, TurOyunKodu } from '../../content/dersler/tur/oyunlar';
 import type { CizgiKodu } from '../../content/dersler/tur/cizgiAtolyesi';
+import type { DikteSeviyesi } from '../../content/dersler/tur/dikteDefteri';
 
 /**
  * Türkçe (Okuma Yazma) ekran durumu — YALNIZ `VITE_DERS_TUR=1` derlemesinde kullanılır (Adım 64, ADR-0016).
@@ -37,6 +38,8 @@ export type TurEkrani =
   | { readonly ekran: 'hissettirme'; readonly harf?: string; readonly geri?: TurEkrani }
   /** Çizgi atölyesi (Adım 85, yazıya hazırlık): 14 düzenli/düzensiz çizgi; `geri` ekranı açan yer. */
   | { readonly ekran: 'cizgi'; readonly desen?: CizgiKodu; readonly geri?: TurEkrani }
+  /** Etkileşimli Dikte Defteri (Adım 86): tahtada yaz ve doğrusuyla karşılaştır; `geri` ekranı açan yer. */
+  | { readonly ekran: 'dikteDefteri'; readonly seviye?: DikteSeviyesi; readonly geri?: TurEkrani }
   /** Oyunlar merkezi (Adım 84, Dalga 1): 3 oyun + isteğe bağlı iş birlikçi takım sırası (ADR-0008). */
   | { readonly ekran: 'oyunlar'; readonly takimSayisi?: TakimSayisi }
   /** Tek oyun ekranı (cark | tren | bovling); `geri` oyunu açan ekran. */
@@ -155,6 +158,13 @@ export function turAcilisEkrani(arama: string): TurEkrani | null {
     return {
       ekran: 'cizgi',
       ...(desen && (gecerli as readonly string[]).includes(desen) ? { desen: desen as CizgiKodu } : {}),
+    };
+  }
+  if (ogretmenEkrani === 'dikteDefteri') {
+    const seviye = p.get('seviye');
+    return {
+      ekran: 'dikteDefteri',
+      ...(seviye === 'harf' || seviye === 'hece' || seviye === 'sozcuk' || seviye === 'cumle' ? { seviye } : {}),
     };
   }
   const takimHam = Number(p.get('takim') ?? '0');

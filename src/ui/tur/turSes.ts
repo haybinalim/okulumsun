@@ -22,6 +22,8 @@ export interface TurSesSecenekleri {
   readonly signal?: AbortSignal;
   /** Ekran sorusu mu? (talimat tekrarı yalnız bunu yeniden söyler.) */
   readonly talimat?: boolean;
+  /** Klipler arası bekleme süresi (ms); yoksa varsayılan `TUR_KLIP_ARASI_MS`. */
+  readonly gapMs?: number;
 }
 
 /**
@@ -39,7 +41,7 @@ export async function turKlipleriniIste(klipler: readonly string[], secenekler: 
     const calinacak = gecerli.filter((_, i) => varMi[i]);
     // `eksik` klipler de servise gider: istek e2e kancasına yazılır, servis onları sessizce atlar.
     void speech.speak(
-      { kind: 'sequence', keys: gecerli, gapMs: TUR_KLIP_ARASI_MS },
+      { kind: 'sequence', keys: gecerli, gapMs: secenekler.gapMs ?? TUR_KLIP_ARASI_MS },
       { priority: 'high', signal: secenekler.signal, talimat: secenekler.talimat },
     );
     if (!speech.primed) return false;
