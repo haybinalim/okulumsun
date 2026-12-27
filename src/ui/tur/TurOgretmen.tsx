@@ -190,6 +190,7 @@ export function OgretmenGiris({ ekAraclar }: { ekAraclar?: ReactNode }) {
         <Arac ad="Günün akışı" onPress={() => turEkraniAc({ ekran: 'akis' })} vurgu />
         <Arac ad="Çizgi atölyesi" onPress={() => turEkraniAc({ ekran: 'cizgi' })} />
         <Arac ad="Dikte defteri" onPress={() => turEkraniAc({ ekran: 'dikteDefteri' })} />
+        <Arac ad="Oku-Yap sahnesi" onPress={() => turEkraniAc({ ekran: 'okuYap' })} />
         <Arac ad="Oyunlar" onPress={() => turEkraniAc({ ekran: 'oyunlar' })} />
         <Arac ad="Haftalık ses planı" onPress={() => turEkraniAc({ ekran: 'sesPlani' })} />
         <Arac ad="Set hazırla" onPress={() => turEkraniAc({ ekran: 'setHazirla' })} />
@@ -322,6 +323,7 @@ function basamakEylemleri(b: AkisBasamagi, ses: string): { ad: string; ekran: Tu
       ...(h.koro ? [{ ad: 'Koro', ekran: { ekran: 'koro' as const, geri } }] : []),
       ...(h.metin ? [{ ad: 'Metni oku', ekran: { ekran: 'metin' as const, geri } }] : []),
       ...(h.dikteDefteri ? [{ ad: 'Defter', ekran: { ekran: 'dikteDefteri' as const, geri } }] : []),
+      ...(h.okuYap ? [{ ad: 'Oku-Yap', ekran: { ekran: 'okuYap' as const, geri } }] : []),
       ...(h.oyunlar ?? []).map((oyun) => ({ ad: OYUN_ETIKETI[oyun], ekran: { ekran: 'oyun' as const, oyun, geri } })),
     ];
   if (h.tur === 'yazilis')
