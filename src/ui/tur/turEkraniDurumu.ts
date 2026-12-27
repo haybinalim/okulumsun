@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import type { TurKagitIstegi } from './kagit/turKagidi';
 import type { TurSablonKodu, TurZorluk } from '../../content/dersler/tur/sablonlar/turSoru';
 import type { SetAdimi } from '../../content/dersler/tur/turSet';
+import type { TakimSayisi, TurOyunKodu } from '../../content/dersler/tur/oyunlar';
 
 /**
  * Türkçe (Okuma Yazma) ekran durumu — YALNIZ `VITE_DERS_TUR=1` derlemesinde kullanılır (Adım 64, ADR-0016).
@@ -33,6 +34,10 @@ export type TurEkrani =
   | { readonly ekran: 'metin'; readonly geri?: TurEkrani }
   /** Ses hissettirme (M-2, Dalga C): tekerleme ve koro/yankı tahta gösterimi; `geri` gösterimi açan ekran. */
   | { readonly ekran: 'hissettirme'; readonly harf?: string; readonly geri?: TurEkrani }
+  /** Oyunlar merkezi (Adım 84, Dalga 1): 3 oyun + isteğe bağlı iş birlikçi takım sırası (ADR-0008). */
+  | { readonly ekran: 'oyunlar'; readonly takimSayisi?: TakimSayisi }
+  /** Tek oyun ekranı (cark | tren | bovling); `geri` oyunu açan ekran. */
+  | { readonly ekran: 'oyun'; readonly oyun: TurOyunKodu; readonly takimSayisi?: TakimSayisi; readonly geri?: TurEkrani }
   /** Kaynaklar (Okuma Yazma): program, TemelYazi, özgün içerik, ses kaynağı. */
   | { readonly ekran: 'kaynaklar' }
   /** Set akışı: adımlar sırayla (çocuk yüzeyi); `geri` seti açan ekran. */
@@ -126,6 +131,11 @@ export function turAcilisEkrani(arama: string): TurEkrani | null {
       ...(harf && /^[abcçdefgğhıijklmnoöprsştuüvyz]$/u.test(harf) ? { harf } : {}),
     };
   }
+  const takimHam = Number(p.get('takim') ?? '0');
+  const takimSayisi: TakimSayisi = takimHam === 2 || takimHam === 3 || takimHam === 4 ? takimHam : 0;
+  if (ogretmenEkrani === 'oyunlar') {
+    return takimSayisi > 0 ? { ekran: 'oyunlar', takimSayisi } : { ekran: 'oyunlar' };
+  }
   if (
     ogretmenEkrani === 'akis' ||
     ogretmenEkrani === 'harfler' ||
@@ -136,6 +146,13 @@ export function turAcilisEkrani(arama: string): TurEkrani | null {
     ogretmenEkrani === 'metin'
   )
     return { ekran: ogretmenEkrani };
+  const oyun = p.get('oyun');
+  if (oyun !== null) {
+    if (oyun === 'cark' || oyun === 'tren' || oyun === 'bovling') {
+      return takimSayisi > 0 ? { ekran: 'oyun', oyun, takimSayisi } : { ekran: 'oyun', oyun };
+    }
+    return { ekran: 'giris' };
+  }
   const izle = p.get('izle');
   if (izle !== null) return /^(kucuk|buyuk|rakam):.$/u.test(izle) ? { ekran: 'izleme', anahtar: izle, sekme: 0 } : { ekran: 'giris' };
   const sablon = p.get('etkinlik');

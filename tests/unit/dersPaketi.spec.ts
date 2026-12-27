@@ -243,7 +243,7 @@ describe('ders verisi yayını ve bütçe', () => {
       kodBayt: 140 * 1024,
       // KG-156: ek parçalar (yalnız gerektiğinde indirilir) ayrı tavanla; temel tavan değişmedi.
       ekParcaBayt: 40 * 1024,
-      // Adım 80: metin parçası (T-13), "Metni oku" ekranı ve iki parçanın ortak küçük modülleri (tembel indirilir) aynı ek parça kuralıyla; Dalga C: SesHissettirme (M-2); ikincil ekran ayrıştırması.
+      // Adım 80: metin parçası (T-13), "Metni oku" ekranı ve iki parçanın ortak küçük modülleri (tembel indirilir) aynı ek parça kuralıyla; Dalga C: SesHissettirme (M-2); ikincil ekran ayrıştırması; Adım 84: oyunlar Dalga 1.
       ekParcalar: [
         'turCumle',
         'KoroOkuma',
@@ -260,6 +260,11 @@ describe('ders verisi yayını ve bütçe', () => {
         'TurSesPlani',
         'turEveLink',
         'eveKarekodu',
+        'TurOyunlar',
+        'OkumaCarki',
+        'SozcukTreni',
+        'HarfBovlingi',
+        'oyunlar',
       ],
     });
   });

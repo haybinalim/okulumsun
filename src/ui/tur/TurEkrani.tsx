@@ -87,6 +87,11 @@ const TurEv = lazy(() => import('./TurEv'));
 const IzlemeEkrani = lazy(() => import('./IzlemeEkrani'));
 const TurGorselEkrani = lazy(() => import('./TurGorselEkrani'));
 const TurSesPlani = lazy(() => import('./TurSesPlani'));
+/** Oyunlar — Dalga 1 (Adım 84): her biri ayrı tembel parça (temel JS bütçesi korunur). */
+const TurOyunlar = lazy(() => import('./oyunlar/TurOyunlar'));
+const OkumaCarki = lazy(() => import('./oyunlar/OkumaCarki'));
+const SozcukTreni = lazy(() => import('./oyunlar/SozcukTreni'));
+const HarfBovlingi = lazy(() => import('./oyunlar/HarfBovlingi'));
 
 /**
  * Set hazırla ekindeki kâğıt düğmeleri (Adım 81, E4): dikte sayfası ve bugünkü sesin harf kâğıdı, alt bilgisinde aynı
@@ -127,6 +132,8 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
     else if (ekran.ekran === 'eveGonder') turEkraniAc({ ekran: 'setHazirla' });
     else if (ekran.ekran === 'kagitSecimi') turEkraniAc({ ekran: 'kagitlar' });
     else if (ekran.ekran === 'etkinlik') turEkraniAc(ekran.geri ?? { ekran: 'etkinlikler' });
+    else if (ekran.ekran === 'oyun')
+      turEkraniAc(ekran.geri ?? { ekran: 'oyunlar', ...(ekran.takimSayisi ? { takimSayisi: ekran.takimSayisi } : {}) });
     else if (ekran.ekran === 'koro' || ekran.ekran === 'metin' || ekran.ekran === 'hissettirme') turEkraniAc(ekran.geri ?? { ekran: 'giris' });
     else if (ekran.ekran === 'giris') {
       dersSecimineDon();
@@ -191,6 +198,20 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
           <EtkinlikSecimi />
         ) : ekran.ekran === 'etkinlik' ? (
           <TurEtkinlikEkrani sablon={ekran.sablon} zorluk={ekran.zorluk} tohum={ekran.tohum} geri={ekran.geri} />
+        ) : ekran.ekran === 'oyunlar' ? (
+          <Suspense fallback={null}>
+            <TurOyunlar ilkTakim={ekran.takimSayisi ?? 0} />
+          </Suspense>
+        ) : ekran.ekran === 'oyun' ? (
+          <Suspense fallback={null}>
+            {ekran.oyun === 'cark' ? (
+              <OkumaCarki ilkTakim={ekran.takimSayisi ?? 0} />
+            ) : ekran.oyun === 'tren' ? (
+              <SozcukTreni ilkTakim={ekran.takimSayisi ?? 0} />
+            ) : (
+              <HarfBovlingi ilkTakim={ekran.takimSayisi ?? 0} />
+            )}
+          </Suspense>
         ) : ekran.ekran === 'koro' ? (
           <KoroKabugu />
         ) : ekran.ekran === 'metin' ? (
