@@ -188,6 +188,7 @@ export function OgretmenGiris({ ekAraclar }: { ekAraclar?: ReactNode }) {
         style={{ display: 'flex', gap: 'var(--size-gap-tight)', flexWrap: 'wrap', justifyContent: 'center', maxWidth: '100%' }}
       >
         <Arac ad="Günün akışı" onPress={() => turEkraniAc({ ekran: 'akis' })} vurgu />
+        <Arac ad="Oyunlar" onPress={() => turEkraniAc({ ekran: 'oyunlar' })} />
         <Arac ad="Haftalık ses planı" onPress={() => turEkraniAc({ ekran: 'sesPlani' })} />
         <Arac ad="Set hazırla" onPress={() => turEkraniAc({ ekran: 'setHazirla' })} />
         {ekAraclar}
@@ -302,6 +303,8 @@ function akisSirasiOku(): readonly AkisBasamagi[] {
   return akisSirasiCoz(bellekteSira ?? sinifAyariOku().akis ?? PROGRAM_SIRASI) ?? AKIS_BASAMAKLARI;
 }
 
+const OYUN_ETIKETI = { cark: 'Çark', tren: 'Tren', bovling: 'Bovling' } as const;
+
 /** Basamağın açtığı ekranlar (düğme adı + ekran); yalnız öğretmen etkinliği basamağında boş. */
 function basamakEylemleri(b: AkisBasamagi, ses: string): { ad: string; ekran: TurEkrani }[] {
   const geri: TurEkrani = { ekran: 'akis' };
@@ -316,11 +319,13 @@ function basamakEylemleri(b: AkisBasamagi, ses: string): { ad: string; ekran: Tu
       })),
       ...(h.koro ? [{ ad: 'Koro', ekran: { ekran: 'koro' as const, geri } }] : []),
       ...(h.metin ? [{ ad: 'Metni oku', ekran: { ekran: 'metin' as const, geri } }] : []),
+      ...(h.oyunlar ?? []).map((oyun) => ({ ad: OYUN_ETIKETI[oyun], ekran: { ekran: 'oyun' as const, oyun, geri } })),
     ];
   if (h.tur === 'yazilis')
     return [
       { ad: `Aç (${ses})`, ekran: { ekran: 'yazilis', anahtar: `kucuk:${ses}`, sekme: 0, geri } },
       ...(h.ekSablonlar ?? []).map((s) => ({ ad: s, ekran: { ekran: 'etkinlik' as const, sablon: s, zorluk: 1 as const, tohum: 1, geri } })),
+      ...(h.oyunlar ?? []).map((oyun) => ({ ad: OYUN_ETIKETI[oyun], ekran: { ekran: 'oyun' as const, oyun, geri } })),
     ];
   if (h.tur === 'kagit')
     return h.kagitlar.map((k) => ({
@@ -350,7 +355,7 @@ export function GununAkisi() {
       <ol
         aria-label="Basamaklar"
         data-akis-sirasi={akisSirasiKodla(sira)}
-        style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.25em', width: '100%', maxWidth: '64em' }}
+        style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '0.25em', width: '100%', maxWidth: '68em', overflowY: 'auto', minHeight: 0 }}
       >
         {sira.map((b, i) => {
           const eylemler = basamakEylemleri(b, ses);
@@ -358,12 +363,12 @@ export function GununAkisi() {
             <li
               key={b.kod}
               data-basamak={b.kod}
-              style={{ display: 'flex', alignItems: 'center', gap: '0.4em', fontSize: 'var(--text-adult)', minWidth: 0 }}
+              style={{ display: 'flex', alignItems: 'center', gap: '0.35em', fontSize: 'var(--text-adult)', minWidth: 0, flexWrap: 'nowrap' }}
             >
-              <span style={{ flex: '0 0 1.6em', textAlign: 'right' }}>{i + 1}.</span>
+              <span style={{ flex: '0 0 1.4em', textAlign: 'right' }}>{i + 1}.</span>
               <span
                 title={b.aciklama}
-                style={{ flex: '1 1 auto', minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+                style={{ flex: '1 1 8em', minWidth: 0, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
               >
                 <strong>{b.ad}:</strong> <span style={{ color: 'var(--color-ink-soft, #6B6B6B)' }}>{b.aciklama}</span>
               </span>
@@ -372,7 +377,7 @@ export function GununAkisi() {
                   key={e.ad}
                   label={`${b.ad}: ${e.ad}`}
                   data-yetiskin=""
-                  style={sikDugme}
+                  style={{ ...sikDugme, padding: '0 0.45em', flexShrink: 0 }}
                   onPress={() => turEkraniAc(e.ekran)}
                 >
                   <span>{e.ad}</span>
