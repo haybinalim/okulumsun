@@ -248,3 +248,9 @@ body {
   transition-duration: 0s !important; /* KG-126: bkz. yukarıdaki not */
   transition-delay: 0s !important;
 }
+
+@media print {
+  [data-tahta-araclari] {
+    display: none !important;
+  }
+}
