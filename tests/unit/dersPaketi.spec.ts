@@ -268,6 +268,7 @@ describe('ders verisi yayını ve bütçe', () => {
         'CizgiAtolyesi',
         'cizgiAtolyesi',
         'DikteDefteri',
+        'OkuYapSahnesi',
       ],
     });
   });

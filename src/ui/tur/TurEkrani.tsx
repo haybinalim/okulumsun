@@ -96,6 +96,8 @@ const HarfBovlingi = lazy(() => import('./oyunlar/HarfBovlingi'));
 const CizgiAtolyesi = lazy(() => import('./CizgiAtolyesi'));
 /** Etkileşimli dikte defteri (Adım 86): ayrı tembel parça (`DikteDefteri-*.js`). */
 const DikteDefteri = lazy(() => import('./DikteDefteri'));
+/** Oku-Yap sahnesi (Adım 87): ayrı tembel parça (`OkuYapSahnesi-*.js`). */
+const OkuYapSahnesi = lazy(() => import('./OkuYapSahnesi'));
 
 /**
  * Set hazırla ekindeki kâğıt düğmeleri (Adım 81, E4): dikte sayfası ve bugünkü sesin harf kâğıdı, alt bilgisinde aynı
@@ -143,7 +145,8 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
       ekran.ekran === 'metin' ||
       ekran.ekran === 'hissettirme' ||
       ekran.ekran === 'cizgi' ||
-      ekran.ekran === 'dikteDefteri'
+      ekran.ekran === 'dikteDefteri' ||
+      ekran.ekran === 'okuYap'
     )
       turEkraniAc(ekran.geri ?? { ekran: 'giris' });
     else if (ekran.ekran === 'giris') {
@@ -218,6 +221,10 @@ export default function TurEkrani({ ekran, profil }: { ekran: TurEkraniDurumu; p
         ) : ekran.ekran === 'dikteDefteri' ? (
           <Suspense fallback={null}>
             <DikteDefteri ilkSeviye={ekran.seviye} />
+          </Suspense>
+        ) : ekran.ekran === 'okuYap' ? (
+          <Suspense fallback={null}>
+            <OkuYapSahnesi ilkKip={ekran.kip} />
           </Suspense>
         ) : ekran.ekran === 'oyunlar' ? (
           <Suspense fallback={null}>
