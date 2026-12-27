@@ -20,7 +20,12 @@ export function TurKagitlari({
   const eve = useMemo(() => (eveBaglantisi ? eveKarekodu(eveBaglantisi) : undefined), [eveBaglantisi]);
   const veri = useHamleVerisi();
   const sayfalar = useMemo(
-    () => (veri.durum === 'hazir' ? turKagitSayfalari(istek, veri.veri.glifler) : null),
+    () =>
+      istek.tur === 'cizgi'
+        ? turKagitSayfalari(istek, [])
+        : veri.durum === 'hazir'
+          ? turKagitSayfalari(istek, veri.veri.glifler)
+          : null,
     [veri, istek],
   );
   const [kap, setKap] = useState<HTMLElement | null>(null);
@@ -31,7 +36,7 @@ export function TurKagitlari({
     setKap(el);
     return () => el.remove();
   }, []);
-  if (veri.durum === 'hata') return <p role="status">Yazılış verisi açılamadı.</p>;
+  if (istek.tur !== 'cizgi' && veri.durum === 'hata') return <p role="status">Yazılış verisi açılamadı.</p>;
   if (!sayfalar) return <p role="status">Kâğıt hazırlanıyor</p>;
   if (sayfalar.length === 0) return <p role="status">Bu kâğıt kodu geçersiz.</p>;
   const ciz = (kopya: 'onizleme' | 'baski') => (

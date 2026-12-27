@@ -265,6 +265,8 @@ describe('ders verisi yayını ve bütçe', () => {
         'SozcukTreni',
         'HarfBovlingi',
         'oyunlar',
+        'CizgiAtolyesi',
+        'cizgiAtolyesi',
       ],
     });
   });

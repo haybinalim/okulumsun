@@ -3,6 +3,7 @@ import type { TurKagitIstegi } from './kagit/turKagidi';
 import type { TurSablonKodu, TurZorluk } from '../../content/dersler/tur/sablonlar/turSoru';
 import type { SetAdimi } from '../../content/dersler/tur/turSet';
 import type { TakimSayisi, TurOyunKodu } from '../../content/dersler/tur/oyunlar';
+import type { CizgiKodu } from '../../content/dersler/tur/cizgiAtolyesi';
 
 /**
  * Türkçe (Okuma Yazma) ekran durumu — YALNIZ `VITE_DERS_TUR=1` derlemesinde kullanılır (Adım 64, ADR-0016).
@@ -34,6 +35,8 @@ export type TurEkrani =
   | { readonly ekran: 'metin'; readonly geri?: TurEkrani }
   /** Ses hissettirme (M-2, Dalga C): tekerleme ve koro/yankı tahta gösterimi; `geri` gösterimi açan ekran. */
   | { readonly ekran: 'hissettirme'; readonly harf?: string; readonly geri?: TurEkrani }
+  /** Çizgi atölyesi (Adım 85, yazıya hazırlık): 14 düzenli/düzensiz çizgi; `geri` ekranı açan yer. */
+  | { readonly ekran: 'cizgi'; readonly desen?: CizgiKodu; readonly geri?: TurEkrani }
   /** Oyunlar merkezi (Adım 84, Dalga 1): 3 oyun + isteğe bağlı iş birlikçi takım sırası (ADR-0008). */
   | { readonly ekran: 'oyunlar'; readonly takimSayisi?: TakimSayisi }
   /** Tek oyun ekranı (cark | tren | bovling); `geri` oyunu açan ekran. */
@@ -50,10 +53,10 @@ export type TurEkrani =
   | { readonly ekran: 'kagitlar' }
   /** Resimli sözcük görselleri kataloğu (Adım 68): harf grubu ve gri (baskı) görünümü. */
   | { readonly ekran: 'gorseller'; readonly grup: number; readonly gri: boolean }
-  /** Kâğıt için glif seçimi: `harf` tek glif → önizleme; `destek` çoklu seçim (glif anahtarları, seçim sırası). */
+  /** Kâğıt için seçim: `harf` tek glif; `destek` çoklu seçim; `cizgi` çizgi deseni ve boyu. */
   | {
       readonly ekran: 'kagitSecimi';
-      readonly tur: 'harf' | 'destek';
+      readonly tur: 'harf' | 'destek' | 'cizgi';
       readonly sekme?: number;
       readonly secim?: readonly string[];
     }
@@ -129,6 +132,29 @@ export function turAcilisEkrani(arama: string): TurEkrani | null {
     return {
       ekran: 'hissettirme',
       ...(harf && /^[abcçdefgğhıijklmnoöprsştuüvyz]$/u.test(harf) ? { harf } : {}),
+    };
+  }
+  if (ogretmenEkrani === 'cizgi') {
+    const desen = p.get('desen');
+    const gecerli: readonly CizgiKodu[] = [
+      'dik',
+      'yatay',
+      'egik-sol',
+      'egik-sag',
+      'kemer',
+      'cukur',
+      'c-yayi',
+      'halka',
+      'dalga',
+      'zikzak',
+      'kemer-zinciri',
+      'cukur-zinciri',
+      'kare-dalga',
+      'ilmekli-yol',
+    ];
+    return {
+      ekran: 'cizgi',
+      ...(desen && (gecerli as readonly string[]).includes(desen) ? { desen: desen as CizgiKodu } : {}),
     };
   }
   const takimHam = Number(p.get('takim') ?? '0');
